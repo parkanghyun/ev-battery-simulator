@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "profile": "LG_M50_validation_fixture",
+  "series": 1,
+  "parallel": 1,
+  "initial_soc": 0.6,
+  "initial_temperature_c": 25,
+  "step_s": 5,
+  "mesh": {"x_n": 5, "x_s": 4, "x_p": 5, "r_n": 6, "r_p": 6},
+  "model_options": {"lithium plating": "partially reversible"},
+  "protocol": [
+    {"duration_s": 10, "cell_current_a": 2.5, "ambient_c": 25},
+    {"duration_s": 5, "cell_current_a": 0, "ambient_c": 25},
+    {"duration_s": 10, "cell_current_a": -2.5, "ambient_c": 25}
+  ]
+}

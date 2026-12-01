@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scenario_id": "m50t_dfn_fast_experimental_general",
+  "seed": 42,
+  "sample_period_s": 1,
+  "battery": {
+    "parameter_set": "M50T_COMPOSITE_DFN_RESEARCH",
+    "model": "DFN",
+    "series_groups": 108,
+    "parallel_cells": 32,
+    "modules": 9,
+    "initial_soc_pct": 60,
+    "initial_temperature_c": 25,
+    "initial_soh_estimate_pct": 100,
+    "initial_soc_spread_pct": 0,
+    "initial_temperature_spread_c": 0,
+    "heat_transfer_w_m2k": 10,
+    "bus_resistance_ohm": 0.0,
+    "enable_sei": false,
+    "pack_max_discharge_a": 232.8,
+    "pack_max_charge_a": 108.64,
+    "charge_target_soc_pct": 85,
+    "minimum_soc_pct": 10,
+    "voltage_guard_low_v": 2.7,
+    "voltage_guard_high_v": 4.18,
+    "cell_variation_enabled": true,
+    "dfn_resolution": "grouped",
+    "dfn_series_zones": 108,
+    "dfn_parallel_representatives": 8,
+    "dfn_parallel_workers": 8,
+    "dfn_solver_compile": "auto",
+    "dfn_native_batch": true,
+    "m50t_aging_reference_cell": "Expt4_E",
+    "dfn_mesh_profile": "fast",
+    "dfn_power_tolerance_relative": 0.001,
+    "dfn_series_grouping": "guarded_module3"
+  },
+  "vehicle": {
+    "mass_kg": 1970.0,
+    "drag_coefficient": 0.29,
+    "frontal_area_m2": 2.3,
+    "rolling_resistance": 0.011,
+    "drivetrain_efficiency": 0.9768523664550661,
+    "regen_efficiency": 0.9771054138225482,
+    "max_regen_kw": 110.0,
+    "auxiliary_power_w": 374.89604764753363,
+    "initial_odometer_km": 0,
+    "road_load_f0_n": 121.7,
+    "road_load_f1_n_per_kph": 1.2833333333333334,
+    "road_load_f2_n_per_kph2": 0.021219135802469136,
+    "auxiliary_offset_w": 74.89604764753365,
+    "power_model": {
+      "model_id": "id3_interval_power_m50t_regen_v2",
+      "effective_mass_factor": 1.03,
+      "regen_full_efficiency_speed_kph": 0.0,
+      "motor_loss_w_at_100kph": 1913.0006781990455,
+      "non_drive_auxiliary_power_w": 1927.596212818989,
+      "calibration_sha256": "d982f53ca121c9d2707da84200d5e7949d762828c30069bdfc2656fe56ab9cbd"
+    }
+  },
+  "bms": {
+    "soc_initial_bias_pct": 0,
+    "soh_initial_bias_pct": 0,
+    "display_reserve_low_pct": 0,
+    "display_reserve_high_pct": 100,
+    "display_filter_tau_s": 15
+  },
+  "sensors": {
+    "enabled": false,
+    "pack_voltage_std_v": 0.05,
+    "current_std_a": 0.05,
+    "module_temperature_std_c": 0.05,
+    "cell_voltage_std_v": 0.001
+  },
+  "phases": [
+    {
+      "name": "general_drive",
+      "mode": "drive",
+      "duration_s": 812.1048145673428,
+      "ambient_temperature_c": 25,
+      "data_drive": {
+        "mode": "general",
+        "distance_km": 10,
+        "max_speed_kph": 70,
+        "hard_acceleration_count": 0,
+        "hard_braking_count": 0
+      },
+      "sample_period_s": 1
+    }
+  ]
+}

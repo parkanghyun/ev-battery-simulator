@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scenario_id": "ui_city_dc",
+  "seed": 42,
+  "sample_period_s": 10,
+  "battery": {
+    "parameter_set": "OKane2022",
+    "model": "SPMe",
+    "series_groups": 96,
+    "parallel_cells": 40,
+    "modules": 6,
+    "initial_soc_pct": 60,
+    "initial_temperature_c": 35,
+    "initial_soh_estimate_pct": 100,
+    "initial_soc_spread_pct": 0.3,
+    "initial_temperature_spread_c": 0.5,
+    "heat_transfer_w_m2k": 10,
+    "bus_resistance_ohm": 0.01,
+    "enable_sei": true,
+    "pack_max_discharge_a": 350,
+    "pack_max_charge_a": 200,
+    "charge_target_soc_pct": 85,
+    "minimum_soc_pct": 10,
+    "voltage_guard_low_v": 2.7,
+    "voltage_guard_high_v": 4.18
+  },
+  "vehicle": {
+    "mass_kg": 1850,
+    "drag_coefficient": 0.29,
+    "frontal_area_m2": 2.3,
+    "rolling_resistance": 0.011,
+    "drivetrain_efficiency": 0.92,
+    "regen_efficiency": 0.7,
+    "max_regen_kw": 45,
+    "auxiliary_power_w": 700,
+    "initial_odometer_km": 0
+  },
+  "bms": {
+    "soc_initial_bias_pct": 0,
+    "soh_initial_bias_pct": 0,
+    "display_reserve_low_pct": 5,
+    "display_reserve_high_pct": 95,
+    "display_filter_tau_s": 15
+  },
+  "sensors": {
+    "enabled": false,
+    "pack_voltage_std_v": 0.05,
+    "current_std_a": 0.05,
+    "module_temperature_std_c": 0.05,
+    "cell_voltage_std_v": 0.001
+  },
+  "phases": [
+    {
+      "name": "drive",
+      "mode": "drive",
+      "duration_s": 120,
+      "ambient_temperature_c": 35,
+      "profile_csv": "profiles/city.csv"
+    },
+    {
+      "name": "rest",
+      "mode": "rest",
+      "duration_s": 30,
+      "ambient_temperature_c": 35
+    },
+    {
+      "name": "charge",
+      "mode": "charge",
+      "duration_s": 90,
+      "ambient_temperature_c": 35,
+      "charger_type": "DC",
+      "charger_power_kw": 50,
+      "charger_efficiency": 0.96
+    }
+  ]
+}

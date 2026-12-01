@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "model_id": "blast_kokam75_nmc_graphite_transfer_v1",
+  "status": "experimental_analogue_transfer_not_ID3_lifetime_calibration",
+  "target_cell": "VW ID.3 LG E78 78Ah NMC/graphite pouch",
+  "source_cell": "Kokam 75Ah NMC/graphite pouch; exact NMC stoichiometry uncertain",
+  "source_model": "https://github.com/NatLabRockies/BLAST-Lite/blob/main/blast/models/nmc111_gr_Kokam75Ah_2017.py",
+  "source_study": "https://doi.org/10.1109/ACC.2017.7963578",
+  "source_paper_open": "https://www.nrel.gov/docs/fy17osti/67102.pdf",
+  "source_license": "BSD-3-Clause",
+  "exact_cell_reference_dataset": "https://doi.org/10.14459/2024mp1748915",
+  "exact_cell_reference_dataset_update": "https://doi.org/10.14459/2024mp1755598",
+  "exact_cell_reference_study": "https://doi.org/10.1016/j.est.2025.115357",
+  "exact_cell_reference_status": "Located and metadata checked; not fitted to raw E78 aging data",
+  "capacity_reference": "Source relative discharge capacity: C/5 at aging temperature; target operational SOC scale is separate",
+  "resistance_reference": "Source DC resistance from 10s 1C HPPC; not separate identified R0/R1/R2 aging",
+  "plant_resistance_mapping_assumption": "Scale all ECM resistances by source DCIR ratio, inverse-scale RC capacitances to retain time constants; requires validation",
+  "public_efc_definition": "Cumulative discharge Ah divided by fixed beginning-of-life Ah, per physical cell",
+  "internal_aging_exposure": "(cumulative charge Ah + cumulative discharge Ah) / (2 * fixed beginning-of-life Ah)",
+  "cycle_depth_definition": "SOC maximum minus minimum over each explicit drive/charge/park phase; block approximation, not nested rainflow",
+  "parameters": {
+    "q1_0": 26600000.0, "q1_1": -17.8, "q1_2": -5.21, "q2": 0.357,
+    "q3_0": 3800.0, "q3_1": -18.4, "q3_2": 1.04, "q4": 0.778,
+    "q5_0": 10000.0, "q5_1": 153.0, "p_LAM": 10.0,
+    "r1": 0.0570, "r2": 1.25, "r3": 4.87, "r4": 0.712, "r5": -0.08, "r6": 1.09
+  },
+  "experimental_conditions": {
+    "calendar_temperature_c": [0, 55], "cycle_temperature_c": [0, 45],
+    "most_tests_dod": 0.8, "additional_dod": 1.0,
+    "charge_and_discharge_c_rate": 1.0, "charge_rate_at_0C": 0.3333333333333333
+  },
+  "limitations": [
+    "No direct C-rate aging dependence in the source model; peak-current effects enter through thermal history and throughput only.",
+    "Low-temperature cycling dependence partly inferred in source; below 0C is outside experiments and aging temperature is clipped to 0C with a flag.",
+    "DOD below 80 percent and dynamic EV traces extrapolate the limited source test matrix.",
+    "No extra randomized cell aging-rate factors: differences arise from measured initial variation and local operating histories.",
+    "These simulated labels are synthetic and are not a validated real-vehicle lifetime or RUL prediction.",
+    "Published fleet-average annual loss is not used as an aging coefficient.",
+    "Independent BMS observation must not read these plant aging states."
+  ]
+}

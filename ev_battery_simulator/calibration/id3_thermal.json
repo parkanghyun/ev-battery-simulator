@@ -1,0 +1,17 @@
+{
+  "cell_jig_w_k": 1.0019722142112593,
+  "jig_air_w_k": 0.05655423932007524,
+  "jig_mass_j_k": 100.00000000001486,
+  "cooling_conductance_w_k": 29.999999999992976,
+  "cooling_setpoint_c": 25,
+  "cooling_max_w_per_cell": 25,
+  "train_rmse_c": 1.300292975423064,
+  "source": "Highway first60% and separate 0-100% charging measurement",
+  "limitations": [
+    "Two-node thermal fit with assumed bounded heat rejection above 25C; no OEM controller.",
+    "Cooling cap 25W/physical cell (5.4kW pack); auxiliary power already represents total electrical loads.",
+    "Cooling electricity is not separately coupled; no cold battery heater.",
+    "Reference ambient 15C highway/25C charging assumed from experiment labels.",
+    "Do not treat nine identical module temperatures as measured gradients."
+  ]
+}

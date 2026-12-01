@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-28T13:49:11.993443+00:00",
+  "scope": "Current UI interface v3, ID3 Thevenin 2RC; historical presets outside active scope",
+  "population_average_claim": false,
+  "runtime_physics_modified_by_audit": false,
+  "report": "docs/ASSUMPTIONS_REVIEW.md",
+  "detailed_reports": [
+    "docs/defaults_code_audit.md",
+    "docs/parking_evidence_research.md",
+    "docs/id3_external_evidence.md"
+  ],
+  "source_sha256": {
+    "configs/id3_calibrated.json": "78be409be449b9582addce5e25654e8dc61c287d37e1419ff4b2a4ff520a9a0b",
+    "evsim/web_config.py": "1041cc536d3becd5b3064cffe7c4f2b9b0a515e8c4b56da960965c51ba092486",
+    "evsim/simulator.py": "72f41c6975dd8fb1e1c825e367c2f31e6f54ba97f2b9bbde979f2f07df6ba8c5",
+    "evsim/battery.py": "4e5b8f9e6d873add47c22df329e604d7cf49921105f72f3a42c0ce930bddd8b9",
+    "evsim/id3.py": "907732152ab9c86ad3f41ee5bf360ccf1dabe6ce8b2100e30d6ead10f26c9f8f",
+    "evsim/signals.py": "6cb88da6fec8a236d7e44bd6684b55af7316f4eb7aecea7ba66723151c132b03",
+    "evsim/vehicle.py": "4a002583a351c569b05438cf55c85b25ef1c1b791941b8b7f0a5f50e812f45f9",
+    "evsim/data_drive.py": "b2c9a1eb29372e2012e9680bb1d2cc898c2995fb9ac22bf37a8300e556430252",
+    "evsim/route.py": "bd66d510fba557f23084df9363d8f0e4b5ef7ab339c35fafcfd80c231d2d1744",
+    "evsim/field_data.py": "59098ae33c2a5f36e7ab02fe6241188b5c03329bde555c6ea1009600ac94118c",
+    "ui/index.html": "52e4cf534f79f2dfc013b60117d1743eb846e2da9f99e18040ce080dde4541b8",
+    "tools/calibrate_id3.py": "6b574b32348458b81ccb1340df4e7e3baf177e48b3f42a995d9b1a89a7a7470f",
+    "tools/calibrate_long_dynamics.py": "cd9bb02de1fa0691a0152041ea9ae52c109dae962cf1cea9656184008ab6c588",
+    "tools/build_drive_catalog.py": "25587153243846201caac094f6cd461560bf56d5d1de6cc509e3cc917b5313bc",
+    "tools/derive_driving_dynamics.py": "c1f9495e01957a3ba1a1a75dc0fb84e8f4a771fcc4e8c5965848d05dd9ea07d5",
+    "calibration/id3_cell.json": "ec4a792400acd46c42bad83a82ad421219664d7b0fec9d4e4290eb322b36dfea",
+    "calibration/id3_vehicle.json": "d8d64b49e96f726ac80024555661eea565335585f896f81931e368d6d428cba5",
+    "calibration/id3_bms.json": "2e0b324249953a314750390e641e0c6c6e8ab807d4078a0ed28206d7e23515b7",
+    "calibration/id3_long_rc.json": "667939bec40aad7e207467ec8e38bc5c4f58a50cdcad5c7bb457af5a4446cfcf",
+    "calibration/id3_thermal.json": "905f309a0231d22dae376772a1308556b9f0b87281bdff1aba2dcbc2e2f880f5",
+    "calibration/driving_dynamics.json": "675570679e031f9a7f72e328acf1ba3b7337745f328cc807a4fa56057fb8e071",
+    "calibration/drive_catalog.json": "3144287d6cfe76f1828e6a0e70dbded6caf2e9cba7ad8dec99298d121e75399f",
+    "calibration/headline_metrics.json": "e733f0671871abe94d4eba3ea8211a34ad681007297269cf677439b41354033e"
+  },
+  "reference_configuration": {
+    "schema_version": 1,
+    "scenario_id": "id3_calibrated_mixed",
+    "seed": 42,
+    "sample_period_s": 5,
+    "battery": {
+      "parameter_set": "TUM_ID3_78Ah",
+      "model": "Thevenin",
+      "series_groups": 108,
+      "parallel_cells": 2,
+      "modules": 9,
+      "initial_soc_pct": 60,
+      "initial_temperature_c": 25,
+      "initial_soh_estimate_pct": 100,
+      "initial_soc_spread_pct": 0,
+      "initial_temperature_spread_c": 0,
+      "heat_transfer_w_m2k": 10,
+      "bus_resistance_ohm": 0.0,
+      "enable_sei": false,
+      "pack_max_discharge_a": 420,
+      "pack_max_charge_a": 300,
+      "charge_target_soc_pct": 85,
+      "minimum_soc_pct": 10,
+      "voltage_guard_low_v": 2.7,
+      "voltage_guard_high_v": 4.18
+    },
+    "vehicle": {
+      "mass_kg": 1820,
+      "drag_coefficient": 0.29,
+      "frontal_area_m2": 2.3,
+      "rolling_resistance": 0.011,
+      "drivetrain_efficiency": 0.8600494855541142,
+      "regen_efficiency": 0.9499999999999998,
+      "max_regen_kw": 75,
+      "auxiliary_power_w": 1967.1141463308632,
+      "initial_odometer_km": 0,
+      "road_load_f0_n": 110,
+      "road_load_f1_n_per_kph": 0.855,
+      "road_load_f2_n_per_kph2": 0.02445,
+      "auxiliary_offset_w": 1267.1141463308632
+    },
+    "bms": {
+      "soc_initial_bias_pct": 0,
+      "soh_initial_bias_pct": 0,
+      "display_reserve_low_pct": 5,
+      "display_reserve_high_pct": 95,
+      "display_filter_tau_s": 15
+    },
+    "sensors": {
+      "enabled": false,
+      "pack_voltage_std_v": 0.05,
+      "current_std_a": 0.05,
+      "module_temperature_std_c": 0.05,
+      "cell_voltage_std_v": 0.001
+    },
+    "phases": [
+      {
+        "name": "city_drive",
+        "mode": "drive",
+        "duration_s": 300,
+        "profile_csv": "profiles/city.csv",
+        "ambient_temperature_c": 25
+      },
+      {
+        "name": "park",
+        "mode": "rest",
+        "duration_s": 60,
+        "ambient_temperature_c": 25
+      },
+      {
+        "name": "ac_charge",
+        "mode": "charge",
+        "duration_s": 180,
+        "charger_type": "AC",
+        "charger_power_kw": 7.2,
+        "charger_efficiency": 0.93,
+        "ambient_temperature_c": 25
+      },
+      {
+        "name": "dc_charge",
+        "mode": "charge",
+        "duration_s": 180,
+        "charger_type": "DC",
+        "charger_power_kw": 50,
+        "charger_efficiency": 0.96,
+        "ambient_temperature_c": 25
+      },
+      {
+        "name": "highway_drive",
+        "mode": "drive",
+        "duration_s": 300,
+        "profile_csv": "profiles/highway.csv",
+        "ambient_temperature_c": 25
+      }
+    ]
+  },
+  "ui_reference_payload": {
+    "interface_version": 3,
+    "driving_mode": "general",
+    "distance_km": 10,
+    "speed_kph": 70,
+    "park_time": 0,
+    "park_unit": "minutes",
+    "temperature_c": 25,
+    "hard_acceleration_count": 0,
+    "hard_braking_count": 0,
+    "seed": 42
+  },
+  "id1_train_aux_statistics": {
+    "trips": 31,
+    "samples": 7698,
+    "missing_imputed": 100,
+    "missing_imputation_w": 700,
+    "imputed_sample_mean_w": 978.3475707976097,
+    "imputed_sample_median_w": 700.0,
+    "nonmissing_samples": 7598,
+    "nonmissing_mean_w": 982.0110028954988,
+    "nonmissing_median_w": 800.0,
+    "scope": "Selected aligned ID1 TRAIN driving samples; not parked or fleet population statistics"
+  },
+  "findings": {
+    "park_power_20w": "unvalidated scenario assumption; not ID3 or EV population average",
+    "parking_thermal_energy": "heat rejection remains active without separate electricity coupling",
+    "fit_bounds": "regen efficiency reaches upper bound; jig heat capacity lower bound; cooling conductance upper bound",
+    "uniform_pack": "same representatives repeated; no calibrated cell/module imbalance",
+    "validation": "measured-current battery validation distinct from speed-to-power/full-vehicle validation"
+  }
+}

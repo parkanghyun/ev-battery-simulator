@@ -1,0 +1,9 @@
+현재 모델: M50T DFN /108S32P /864대표 상태
+
+화면:01_CONTROL_PANEL.cmd
+화면 코드:ui/index.html,ui/fleet.js
+기본 조건:configs/m50t_dfn.json
+사이클 예제:configs/m50t_cycles.json(1회)
+전달 데이터:결과 폴더의 team_data/raw_input.csv(팩 기준6열)
+상세 설명:docs/M50T_전환_설명.md
+서버에서는 SSH 터미널에서 batterysimulator 실행

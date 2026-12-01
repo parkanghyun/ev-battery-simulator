@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-28T05:28:20.744350+00:00",
+  "data_source": "synthetic_pybamm_ev_plant",
+  "pybamm_version": "26.10.1.1",
+  "status": "completed",
+  "stop_reason": "",
+  "duration_s": 240.0,
+  "requested_duration_s": 240,
+  "observation_rows": 25,
+  "columns": 134,
+  "parameter_set": "OKane2022",
+  "chemistry": "LG_M50_NMC_graphite",
+  "series_voltage_groups": 96,
+  "parallel_cells": 40,
+  "modules": 6,
+  "physical_cell_count": 3840,
+  "independent_pybamm_models": 6,
+  "nominal_cell_capacity_ah": 5.0,
+  "nominal_pack_capacity_ah": 200.0,
+  "current_sign": "positive_discharge_negative_charge_or_regeneration",
+  "counter_origin": "session_start; initial odometer is configurable",
+  "profile_sha256": {
+    "profile_01_city.csv": "46e2b882e4595ce6170a71a0dcbcbe8721ffc0f297c4737a488ac834f498c54d"
+  },
+  "assumptions": [
+    "Generic EV, not a calibrated production vehicle or real OBD PID implementation.",
+    "One SPMe lumped-thermal representative per module; identical cells within each module.",
+    "Parallel current splits equally; no parallel branch imbalance or cell balancing.",
+    "cell_XXX means series voltage group, not separately instrumented parallel physical cells.",
+    "Drive traces are prescribed and time-scaled to phase duration; infeasible positive demand stops the run.",
+    "Current command uses previous pack voltage; sampled power control has discretisation error.",
+    "Passive heat transfer to ambient; no active coolant circuit or inter-module heat exchange.",
+    "BMS SOC is coulomb counting; display SOC uses a reserve mapping and smoothing.",
+    "BMS SOH holds the initial diagnostic estimate; no online capacity/SOH estimator or RPT yet.",
+    "SEI capacity loss is a model state, not a validated full-cell capacity or RUL label.",
+    "Public CSV counters use observed current and model interval-mean terminal voltage.",
+    "Give team_data/ to predictors; keep private/ for simulator inspection.",
+    "All representatives/scenarios sharing origin_pack_id belong to the same evaluation split."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "policy_id": "tesla_parking_transfer_coupled_cooling_v1",
+  "reviewed_at": "2026-10-28",
+  "parking": {
+    "reference_energy_kwh": 58.0,
+    "daily_energy_fraction": 0.01,
+    "reference_period_hours": 24.0,
+    "equivalent_power_w": 24.166666666666668,
+    "source_kind": "cross_vehicle_transfer_of_oem_owner_guidance",
+    "source_url": "https://www.tesla.com/ownersmanual/model3/en_pr/GUID-7FE78D73-0A17-47C4-B21B-54F641FFAEF4.html",
+    "source_scope": "Tesla Model 3 owner guidance: approximately one percent per day; varies with environment, configuration and settings.",
+    "application_scope": "Apply the user-selected one-percent-per-day energy approximation to the current 58 kWh usable-energy ID.3 reference.",
+    "active_cooling_enabled": false,
+    "limitations": [
+      "24.1667 W is transferred constant HV-equivalent average power, not a measured ID.3 sleep power.",
+      "SOC fraction is approximated as usable-energy fraction; exact simulated coulomb-counted SOC loss need not equal one percentage point per day.",
+      "No fabricated sleep/wake schedule, separate LV battery, contactor or DC/DC cycle is generated.",
+      "The standby baseline includes an aggregate of background use; explicit parked HVAC, Sentry and active battery cooling are not added.",
+      "Parked mode uses passive thermal exchange only; real hot/cold protection and preconditioning need separate measured policies."
+    ]
+  },
+  "cooling": {
+    "enabled_modes": ["drive", "charge"],
+    "disabled_modes": ["rest"],
+    "cop": 2.5,
+    "cop_evidence_kind": "literature_reference_constant_not_id3_measurement",
+    "cop_reference_interval": [2.0, 3.0],
+    "cop_source_url": "https://www.mdpi.com/2071-1050/15/17/13182",
+    "cop_source_doi": "10.3390/su151713182",
+    "cop_context": "Chang et al. 2023 use COP=2.5 to estimate A/C electrical savings; this implementation uses the same representative constant, not an OEM map.",
+    "independent_experimental_context_url": "https://www.mdpi.com/1996-1073/16/4/2061",
+    "heat_rejection_source": "calibration/id3_thermal.json",
+    "preferred_heat_rejection_source": "calibration/id3_realistic_thermal.json",
+    "electrical_relation": "cooling_electric_power_w = pack_heat_rejection_w / cop",
+    "electrical_boundary": "Aggregate cooling-system equivalent draw; no separate pump/fan powers are added on top.",
+    "limitations": [
+      "COP is a representative literature assumption and not a measured mean across EVs or a function of ambient temperature and compressor speed.",
+      "The TRAIN-refitted target and proportional slope and retained heat-removal cap are empirical model choices, not verified ID.3 OEM controls.",
+      "Apply the same commanded heat extraction to the thermal model and electrical power balance over each interval.",
+      "The former fitted total auxiliary offset can already absorb cooling consumption; refit or explicitly decompose baseline loads before adding this electrical term.",
+      "Heat rejection is thermal power and must not be reported as the electrical draw."
+    ]
+  }
+}

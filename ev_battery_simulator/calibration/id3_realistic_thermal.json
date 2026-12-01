@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "cell_jig_w_k": 1.3177358401501778,
+  "jig_air_w_k": 0.12985628036568128,
+  "jig_mass_j_k": 100.00000000000001,
+  "cooling_conductance_w_k": 29.99999999301909,
+  "cooling_setpoint_c": 28.46111592454182,
+  "cooling_max_w_per_cell": 25,
+  "cell_thermal_mass_j_k": 1150.545,
+  "source": "Highway first60% and independent 0-100 charging TRAIN",
+  "training_rows": [
+    6162,
+    3781
+  ],
+  "optimizer": {
+    "cost": 226.26322029075635,
+    "success": true,
+    "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+    "candidates": 2,
+    "bound_hits": [
+      {
+        "parameter": "jig_mass_j_k",
+        "bound": "lower",
+        "value": 100.00000000000001
+      },
+      {
+        "parameter": "cooling_conductance_w_k",
+        "bound": "upper",
+        "value": 29.99999999301909
+      }
+    ],
+    "lower_bounds": {
+      "cell_jig_w_k": 0.03,
+      "jig_air_w_k": 0.001,
+      "jig_mass_j_k": 100.0,
+      "cooling_conductance_w_k": 0.0,
+      "cooling_setpoint_c": 25.0
+    },
+    "upper_bounds": {
+      "cell_jig_w_k": 30.0,
+      "jig_air_w_k": 30.0,
+      "jig_mass_j_k": 20000.0,
+      "cooling_conductance_w_k": 30.0,
+      "cooling_setpoint_c": 40.0
+    }
+  },
+  "heat_convention": "PyBaMM ECM I_cell^2*R0+I_cell*eta1+I_cell*eta2",
+  "integration": "RK4 at prepared1s grid; cooler held at start-of-interval command; midpoint measured current",
+  "active_cooling_modes": [
+    "drive",
+    "charge"
+  ],
+  "passive_only_modes": [
+    "rest"
+  ],
+  "validation": {
+    "Highway_15deg_1s.csv": {
+      "split": "train",
+      "before": {
+        "n": 6162,
+        "mae_c": 1.1929652324583182,
+        "rmse_c": 1.5719346465431345,
+        "bias_c": -1.0748362606129633
+      },
+      "calibrated": {
+        "n": 6162,
+        "mae_c": 0.20526193606601711,
+        "rmse_c": 0.27303644250805936,
+        "bias_c": -0.07789959699164677
+      }
+    },
+    "Fast_charging_0-100_VW_warm_1s.csv": {
+      "split": "train",
+      "before": {
+        "n": 3781,
+        "mae_c": 0.5470625028956578,
+        "rmse_c": 0.6423977362506654,
+        "bias_c": 0.27864879240196777
+      },
+      "calibrated": {
+        "n": 3781,
+        "mae_c": 0.80483563645962,
+        "rmse_c": 0.9844678231375591,
+        "bias_c": 0.3380022117145331
+      }
+    },
+    "Highway_15deg_1s_holdout": {
+      "split": "holdout",
+      "before": {
+        "n": 4108,
+        "mae_c": 2.3231807507887026,
+        "rmse_c": 2.3469521217160723,
+        "bias_c": -2.3231807507887026
+      },
+      "calibrated": {
+        "n": 4108,
+        "mae_c": 0.29116198663053305,
+        "rmse_c": 0.3481461522126003,
+        "bias_c": -0.04450866670028735
+      }
+    },
+    "Fast_charging_40-80_VW_warm_1s_holdout": {
+      "split": "holdout",
+      "before": {
+        "n": 1934,
+        "mae_c": 0.6546377040933384,
+        "rmse_c": 0.7642596488409561,
+        "bias_c": -0.5701449959967615
+      },
+      "calibrated": {
+        "n": 1934,
+        "mae_c": 0.3638282435952646,
+        "rmse_c": 0.39735598193544897,
+        "bias_c": 0.3638282435952646
+      }
+    }
+  },
+  "source_sha256": {
+    "calibration/Highway_15deg_1s.csv": "ab5badd383b515ec2e0ef98877f128ba5eb8ee3147f9d18d5d004843941a79f9",
+    "calibration/Fast_charging_0-100_VW_warm_1s.csv": "cefdbfeedd9db16c7944cb26e0e105a1d8a363175987fc30947bb7b4dbe82399",
+    "calibration/id3_cell.json": "ec4a792400acd46c42bad83a82ad421219664d7b0fec9d4e4290eb322b36dfea",
+    "calibration/id3_long_rc.json": "667939bec40aad7e207467ec8e38bc5c4f58a50cdcad5c7bb457af5a4446cfcf",
+    "calibration/id3_bms.json": "2e0b324249953a314750390e641e0c6c6e8ab807d4078a0ed28206d7e23515b7"
+  },
+  "limitations": [
+    "Empirical two-node boundary; not an OEM coolant circuit or controller.",
+    "Cooling target fitted from TRAIN, but heat cap25W/cell retained as an unverified model limit.",
+    "Ambient15C highway and25C charging remain experiment-label assumptions.",
+    "Cell temperature used only for the initial condition and fitting residual; no later measured T enters simulated RC/thermal states.",
+    "COP electrical coupling and auxiliary-load refitting are separate from this measured-current thermal validation.",
+    "Homogeneous reference-cell validation does not validate synthetic cell spatial gradients.",
+    "The same Highway record is split chronologically; charging40-80 is a separate file.",
+    "Existing legacy calibration files and old results are preserved."
+  ],
+  "reference_prediction_files": [
+    {
+      "file": "calibration/realistic_thermal_Highway_15deg_1s_comparison.csv",
+      "sha256": "14cc59bf7f9e6812f1398722b54b406734a21cc9a33f4e92db5446e0fb98300a",
+      "rows": 10270
+    },
+    {
+      "file": "calibration/realistic_thermal_Fast_charging_0-100_VW_warm_1s_comparison.csv",
+      "sha256": "fd149552a6fae3c78ba6ef9778a88b6e67bd6ca14e323edfc5e6d4047bd98e9f",
+      "rows": 3781
+    },
+    {
+      "file": "calibration/realistic_thermal_Fast_charging_40-80_VW_warm_1s_comparison.csv",
+      "sha256": "1d21f06a45db20175abe8bf1aeacbdbe4e9bc71b2cc3766a51fec043d0f962a2",
+      "rows": 1934
+    }
+  ],
+  "reference_prediction_cop": 2.5
+}

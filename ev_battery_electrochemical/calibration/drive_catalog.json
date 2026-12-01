@@ -1,0 +1,3943 @@
+{
+  "schema_version": 1,
+  "classification_rules": {
+    "urban": {
+      "whole_trip_p95_speed_kph_max": 80,
+      "whole_trip_high_speed_80kph_fraction_lt": 0.05,
+      "whole_trip_stopped_below1kph_fraction_min": 0.1
+    },
+    "highway": {
+      "whole_trip_mean_speed_kph_min": 80,
+      "whole_trip_high_speed_80kph_fraction_min": 0.5,
+      "whole_trip_stopped_below1kph_fraction_max": 0.1,
+      "additional_reference": "original Highway_15deg filename; first60% rows only"
+    },
+    "general": "Mixed pool:10 mixed-trip +5 urban-trip +5 highway-trip windows where available",
+    "window_s": 180.0,
+    "minimum_window_s": 60.0,
+    "median_bin_s": 10.0,
+    "speed_quantization_kph": 5,
+    "selection": "Deterministic evenly spaced templates, maximum20/mode",
+    "id1_train_sessions_by_inferred_class": {
+      "urban": [
+        164,
+        286,
+        1690,
+        1775,
+        1816,
+        2083,
+        2136,
+        2171
+      ],
+      "highway": [
+        208,
+        1122,
+        1173,
+        1490,
+        1598,
+        1848,
+        1871,
+        1975,
+        2006,
+        2026,
+        2064,
+        2102,
+        2217,
+        2314
+      ],
+      "general": [
+        459,
+        1621,
+        1649,
+        1714,
+        1742,
+        1905,
+        1948,
+        2281,
+        2339
+      ]
+    },
+    "reference_train_rows": 6162,
+    "reference_total_rows": 10270,
+    "reference_train_last_time_s": 6161.0,
+    "available_windows_before_selection": {
+      "urban": 16,
+      "highway": 159,
+      "general": 74
+    }
+  },
+  "limitations": [
+    "ID1 urban/highway labels are inferred from whole-trip speed statistics, not verified road labels.",
+    "Short windows can have a different speed composition; actual window statistics and heuristic class are recorded.",
+    "The additional reference file is labelled Highway by its original dataset; only its first60% TRAIN rows are used.",
+    "Anchors are quantized10s median speed patterns, not exact raw driving replay.",
+    "Input source timing is1s for the reference and5s for ID1; subsecond maneuvers are not measured.",
+    "The downstream generator changes speeds/timing and adds user maneuvers, so generated output is synthetic.",
+    "No measured voltage/current/SOC/temperature target values are included in this catalog.",
+    "Terrain grade is not known and is not derived from these speed patterns."
+  ],
+  "profiles": {
+    "urban": [
+      {
+        "id": "id1_train_0164_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_0164.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 68.0,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.6680555555555556,
+          "mean_speed_kph": 33.361111111111114,
+          "p95_speed_kph": 65.19999999999999,
+          "stopped_fraction": 0.2777777777777778,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 68.0,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 0.07352941,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.14705882,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.29411765,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.51470588,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.58823529,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.88235294,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.73529412,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.95588235,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.88235294,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_0286_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_0286.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 66.0,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.4284722222222221,
+          "mean_speed_kph": 28.569444444444443,
+          "p95_speed_kph": 61.59999999999999,
+          "stopped_fraction": 0.2222222222222222,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 66.0,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.07575758,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.53030303,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.3030303,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.37878788,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83333333,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75757576,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.98484848,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83333333,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75757576,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.68181818,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.60606061,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.15151515,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.15151515,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_0286_000180_000360",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_0286.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 360.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 66.0,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.9284722222222221,
+          "mean_speed_kph": 38.56944444444444,
+          "p95_speed_kph": 60.39999999999999,
+          "stopped_fraction": 0.05555555555555555,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 66.0,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.83333333,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.98484848,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75757576,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.53030303,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75757576,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83333333,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.68181818,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.15151515,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.37878788,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.45454545,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.53030303,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.37878788,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1690_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1690.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 35.564,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 0.9652543981481482,
+          "mean_speed_kph": 19.305087962962965,
+          "p95_speed_kph": 31.223999999999997,
+          "stopped_fraction": 0.1111111111111111,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 35.564,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.14059161,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.42177483,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70295805,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.56236644,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70295805,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.84354966,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70295805,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.84354966,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.42177483,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.28118322,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1690_000180_000295",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1690.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 295.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 40.866,
+        "stats": {
+          "duration_s": 115.0,
+          "distance_km": 0.7558562500000001,
+          "mean_speed_kph": 23.66158695652174,
+          "p95_speed_kph": 36.10737499999999,
+          "stopped_fraction": 0.13043478260869565,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 40.866,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.85645769,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.61175549,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.73410659,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.61175549,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 15.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1775_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1775.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 85.86,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 2.6656359953703697,
+          "mean_speed_kph": 53.3127199074074,
+          "p95_speed_kph": 85.31840000000001,
+          "stopped_fraction": 0.027777777777777776,
+          "high_speed_fraction": 0.1388888888888889,
+          "max_speed_kph": 85.86,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.05823433,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.174703,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.52410901,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.58234335,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.64057768,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.52410901,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.46587468,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.69881202,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.75704635,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.69881202,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75704635,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.81528069,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93174936,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.98998369,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1775_000180_000360",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1775.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 360.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 84.5875,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 2.241068171296296,
+          "mean_speed_kph": 44.821363425925924,
+          "p95_speed_kph": 78.60159999999998,
+          "stopped_fraction": 0.08333333333333333,
+          "high_speed_fraction": 0.027777777777777776,
+          "max_speed_kph": 84.5875,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.94576622,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.88665583,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.82754544,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.59110389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.5319935,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.59110389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.65021428,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.76843505,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70932466,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.5319935,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.41377272,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.05911039,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.05911039,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.41377272,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1775_000360_000540",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1775.csv",
+        "source_start_s": 360.0,
+        "source_end_s": 540.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 51.1725,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.3247745370370374,
+          "mean_speed_kph": 26.495490740740745,
+          "p95_speed_kph": 49.07319999999999,
+          "stopped_fraction": 0.16666666666666666,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 51.1725,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.09770873,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.29312619,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87937857,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.78166984,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87937857,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9770873,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87937857,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.68396111,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48854365,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.29312619,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48854365,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.58625238,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.39083492,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.68396111,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1775_000540_000720",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1775.csv",
+        "source_start_s": 540.0,
+        "source_end_s": 720.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 67.395,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 2.355727083333333,
+          "mean_speed_kph": 47.11454166666666,
+          "p95_speed_kph": 65.338,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 67.395,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.3709474,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.29675792,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7418948,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.51932636,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89027376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96446324,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89027376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96446324,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89027376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81608428,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.51932636,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.59351584,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1775_000720_000835",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1775.csv",
+        "source_start_s": 720.0,
+        "source_end_s": 835.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 34.732,
+        "stats": {
+          "duration_s": 115.0,
+          "distance_km": 0.18671736111111112,
+          "mean_speed_kph": 5.845065217391304,
+          "p95_speed_kph": 31.043999999999976,
+          "stopped_fraction": 0.5217391304347826,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 34.732,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.43187838,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.14395946,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.71979731,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.14395946,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 55.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1816_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1816.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 64.125,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.9102171296296293,
+          "mean_speed_kph": 38.20434259259259,
+          "p95_speed_kph": 57.1871,
+          "stopped_fraction": 0.16666666666666666,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 64.125,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.07797271,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.31189084,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7797271,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85769981,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7797271,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85769981,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.46783626,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7797271,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93567251,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7797271,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.46783626,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85769981,
+            "hold_s": 40.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1816_000180_000360",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1816.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 360.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 54.912,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 0.7154747685185184,
+          "mean_speed_kph": 14.30949537037037,
+          "p95_speed_kph": 42.655199999999965,
+          "stopped_fraction": 0.19444444444444445,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 54.912,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.91054779,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.54632867,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.63738345,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.54632867,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.45527389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09105478,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.45527389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.36421911,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18210956,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09105478,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.27316434,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18210956,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2083_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2083.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 71.4375,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.3928675925925926,
+          "mean_speed_kph": 27.857351851851853,
+          "p95_speed_kph": 68.716,
+          "stopped_fraction": 0.25,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 71.4375,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.1399825,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.76990376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90988626,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97987752,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.69991251,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.76990376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.34995626,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.06999125,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.48993876,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.279965,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.06999125,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2136_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2136.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 61.39200000000001,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.5020615740740741,
+          "mean_speed_kph": 30.041231481481482,
+          "p95_speed_kph": 60.1055,
+          "stopped_fraction": 0.1111111111111111,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 61.39200000000001,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.08144384,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.57010685,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.32577535,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.16288767,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48866302,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.65155069,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.73299453,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48866302,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81443836,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97732604,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.65155069,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48866302,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.32577535,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2171_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2171.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 55.794,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.525215625,
+          "mean_speed_kph": 30.5043125,
+          "p95_speed_kph": 53.6956,
+          "stopped_fraction": 0.1388888888888889,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 55.794,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.08961537,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.44807685,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.53769222,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.98576908,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89615371,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.80653834,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.53769222,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.08961537,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.08961537,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89615371,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.71692297,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.6273076,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.80653834,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2171_000180_000250",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2171.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 250.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 45.3625,
+        "stats": {
+          "duration_s": 70.0,
+          "distance_km": 0.5042825231481481,
+          "mean_speed_kph": 25.93452976190476,
+          "p95_speed_kph": 42.044149999999995,
+          "stopped_fraction": 0.07142857142857142,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 45.3625,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.99200882,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.33066961,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.1102232,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.44089281,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77156241,
+            "hold_s": 30.0
+          }
+        ]
+      }
+    ],
+    "highway": [
+      {
+        "id": "reference_highway_train_000000_000180",
+        "source_file": "calibration/Highway_15deg_1s.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 82.69,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.7998708333333333,
+          "mean_speed_kph": 35.997416666666666,
+          "p95_speed_kph": 81.72,
+          "stopped_fraction": 0.1,
+          "high_speed_fraction": 0.07777777777777778,
+          "max_speed_kph": 82.69,
+          "window_heuristic_class": "general",
+          "source_trip_class": "highway",
+          "source_classification_basis": "original_Highway_filename_first60pct"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0604668,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.12093361,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.42326763,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18140041,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.60466804,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.48373443,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66513484,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.60466804,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66513484,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.60466804,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18140041,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0604668,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0604668,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90700206,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96746886,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "reference_highway_train_001440_001620",
+        "source_file": "calibration/Highway_15deg_1s.csv",
+        "source_start_s": 1440.0,
+        "source_end_s": 1620.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 138.71,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 3.1340222222222223,
+          "mean_speed_kph": 62.68044444444444,
+          "p95_speed_kph": 136.62,
+          "stopped_fraction": 0.10555555555555556,
+          "high_speed_fraction": 0.3,
+          "max_speed_kph": 138.71,
+          "window_heuristic_class": "general",
+          "source_trip_class": "highway",
+          "source_classification_basis": "original_Highway_filename_first60pct"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.39651071,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.32441785,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.07209286,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.03604643,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.57674284,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.54069642,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.39651071,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.32441785,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.43255713,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.72092856,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.82906784,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90116069,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97325355,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "reference_highway_train_003060_003240",
+        "source_file": "calibration/Highway_15deg_1s.csv",
+        "source_start_s": 3060.0,
+        "source_end_s": 3240.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 153.76,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 6.272340277777777,
+          "mean_speed_kph": 125.44680555555553,
+          "p95_speed_kph": 152.82,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.9,
+          "max_speed_kph": 153.76,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "original_Highway_filename_first60pct"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.52029136,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48777315,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.52029136,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.61784599,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87799168,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.91050989,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.9430281,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.97554631,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97554631,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74791883,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.55280957,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "reference_highway_train_004500_004680",
+        "source_file": "calibration/Highway_15deg_1s.csv",
+        "source_start_s": 4500.0,
+        "source_end_s": 4680.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 153.65,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.942863888888888,
+          "mean_speed_kph": 118.85727777777777,
+          "p95_speed_kph": 152.7,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.8333333333333334,
+          "max_speed_kph": 153.65,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "original_Highway_filename_first60pct"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.94370322,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.97624471,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97624471,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.71591279,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.52066385,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.45558087,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.48812236,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.55320534,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.52066385,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.61828832,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.74845428,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97624471,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "reference_highway_train_005940_006120",
+        "source_file": "calibration/Highway_15deg_1s.csv",
+        "source_start_s": 5940.0,
+        "source_end_s": 6120.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 156.9,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 6.04355138888889,
+          "mean_speed_kph": 120.8710277777778,
+          "p95_speed_kph": 155.39,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.8666666666666667,
+          "max_speed_kph": 156.9,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "original_Highway_filename_first60pct"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.44614404,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.47801147,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.54174634,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.5098789,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.6054812,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.76481836,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.95602294,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.89228808,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.82855322,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.86042065,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.92415551,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.98789038,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.95602294,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.76481836,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1122_000360_000540",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1122.csv",
+        "source_start_s": 360.0,
+        "source_end_s": 540.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 159.948,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 6.93436898148148,
+          "mean_speed_kph": 138.68737962962962,
+          "p95_speed_kph": 159.92853333333332,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 159.948,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.75024383,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81276415,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.78150399,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75024383,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.78150399,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81276415,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90654463,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 0.96906495,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93780479,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87528447,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.65646335,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81276415,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.78150399,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1122_001800_001980",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1122.csv",
+        "source_start_s": 1800.0,
+        "source_end_s": 1980.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 132.504,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.498659375000001,
+          "mean_speed_kph": 109.97318750000001,
+          "p95_speed_kph": 127.33506666666665,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 132.504,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.98110246,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90563304,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83016362,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7546942,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.71695949,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7546942,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83016362,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86789833,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83016362,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86789833,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.71695949,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83016362,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.94336775,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90563304,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86789833,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79242891,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.7546942,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1122_003240_003420",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1122.csv",
+        "source_start_s": 3240.0,
+        "source_end_s": 3420.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 125.45,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.641012152777778,
+          "mean_speed_kph": 112.82024305555555,
+          "p95_speed_kph": 124.4476,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 125.45,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.7174173,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.63770426,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7174173,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83698685,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87684336,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.99641291,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 0.9565564,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.91669988,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.99641291,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.9565564,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.91669988,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1173_000900_001080",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1173.csv",
+        "source_start_s": 900.0,
+        "source_end_s": 1080.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 126.7425,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.936764120370371,
+          "mean_speed_kph": 118.73528240740741,
+          "p95_speed_kph": 125.5341,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 126.7425,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.90735152,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.86790145,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90735152,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.94680159,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.90735152,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.98625165,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.94680159,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90735152,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.94680159,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.98625165,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1490_000900_001080",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1490.csv",
+        "source_start_s": 900.0,
+        "source_end_s": 1080.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 129.16,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.784148611111114,
+          "mean_speed_kph": 115.68297222222228,
+          "p95_speed_kph": 127.60289999999999,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 129.16,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.89036854,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.92908021,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96779189,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.92908021,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96779189,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89036854,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.96779189,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.81294518,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.85165686,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.89036854,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96779189,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89036854,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.73552183,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85165686,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1490_002340_002445",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1490.csv",
+        "source_start_s": 2340.0,
+        "source_end_s": 2445.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 37.035,
+        "stats": {
+          "duration_s": 105.0,
+          "distance_km": 0.14770555555555556,
+          "mean_speed_kph": 5.064190476190476,
+          "p95_speed_kph": 22.360699999999998,
+          "stopped_fraction": 0.38095238095238093,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 37.035,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.81004455,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.40502228,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.27001485,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.13500743,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.13500743,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 35.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1598_001260_001440",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1598.csv",
+        "source_start_s": 1260.0,
+        "source_end_s": 1440.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 119.732,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 4.703552314814815,
+          "mean_speed_kph": 94.0710462962963,
+          "p95_speed_kph": 119.634,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.75,
+          "max_speed_kph": 119.732,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.75167875,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70991882,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66815889,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.75167875,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.58463903,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.41759931,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.58463903,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70991882,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79343868,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9604784,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.9604784,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.91871847,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9604784,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1598_002880_003060",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1598.csv",
+        "source_start_s": 2880.0,
+        "source_end_s": 3060.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 138.685,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 6.502673495370369,
+          "mean_speed_kph": 130.0534699074074,
+          "p95_speed_kph": 131.41866666666664,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 138.685,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.93737607,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.97342899,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.93737607,
+            "hold_s": 130.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1848_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1848.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 98.50999999999999,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 4.270178472222222,
+          "mean_speed_kph": 85.40356944444443,
+          "p95_speed_kph": 97.13900000000001,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.6666666666666666,
+          "max_speed_kph": 98.50999999999999,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.76134403,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.65983149,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.71058776,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.76134403,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81210029,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86285656,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.91361283,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9643691,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9643691,
+            "hold_s": 40.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1871_000720_000900",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1871.csv",
+        "source_start_s": 720.0,
+        "source_end_s": 900.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 144.4725,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 6.633466898148148,
+          "mean_speed_kph": 132.66933796296297,
+          "p95_speed_kph": 142.45100000000002,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 144.4725,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.86521656,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89982523,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86521656,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.8306079,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.86521656,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96904255,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96904255,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.93443389,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.89982523,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.93443389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89982523,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2006_000180_000255",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2006.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 255.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 156.344,
+        "stats": {
+          "duration_s": 75.0,
+          "distance_km": 2.7880505787037033,
+          "mean_speed_kph": 133.82642777777775,
+          "p95_speed_kph": 154.2425,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 156.344,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.83149977,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.76753825,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86348053,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83149977,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86348053,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79951901,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89546129,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.99140357,
+            "hold_s": 5.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2026_001260_001440",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2026.csv",
+        "source_start_s": 1260.0,
+        "source_end_s": 1440.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 117.46,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.613096412037037,
+          "mean_speed_kph": 112.26192824074074,
+          "p95_speed_kph": 114.72189999999999,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 117.46,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.93648902,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.9790567,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.93648902,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.9790567,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93648902,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89392133,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9790567,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.93648902,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9790567,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.93648902,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2102_000180_000340",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2102.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 340.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 124.43199999999999,
+        "stats": {
+          "duration_s": 160.0,
+          "distance_km": 4.959983333333334,
+          "mean_speed_kph": 111.59962500000002,
+          "p95_speed_kph": 124.2528,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 124.43199999999999,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.96438215,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 0.96438215,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.88401697,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.96438215,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.84383438,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.80365179,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.72328661,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.64292144,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2217_001620_001800",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2217.csv",
+        "source_start_s": 1620.0,
+        "source_end_s": 1800.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 122.97200000000001,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 4.956991898148148,
+          "mean_speed_kph": 99.13983796296296,
+          "p95_speed_kph": 119.7635,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 122.97200000000001,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.77253358,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.73187392,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77253358,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.73187392,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.77253358,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85385291,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81319325,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.85385291,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.81319325,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93517223,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9758319,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2314_000720_000855",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2314.csv",
+        "source_start_s": 720.0,
+        "source_end_s": 855.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 93.89,
+        "stats": {
+          "duration_s": 135.0,
+          "distance_km": 2.818700347222222,
+          "mean_speed_kph": 75.16534259259258,
+          "p95_speed_kph": 87.735,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.25925925925925924,
+          "max_speed_kph": 93.89,
+          "window_heuristic_class": "general",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.63904569,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.6922995,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74555331,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79880711,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.74555331,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85206092,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.79880711,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74555331,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79880711,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90531473,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 5.0
+          }
+        ]
+      }
+    ],
+    "general": [
+      {
+        "id": "id1_train_0459_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_0459.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 97.0,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 3.890277777777778,
+          "mean_speed_kph": 77.80555555555556,
+          "p95_speed_kph": 96.0,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.6388888888888888,
+          "max_speed_kph": 97.0,
+          "window_heuristic_class": "general",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.6185567,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87628866,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97938144,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.92783505,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97938144,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.92783505,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97938144,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.87628866,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.82474227,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.6185567,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.46391753,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.41237113,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.46391753,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1621_000900_001035",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1621.csv",
+        "source_start_s": 900.0,
+        "source_end_s": 1035.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 55.162,
+        "stats": {
+          "duration_s": 135.0,
+          "distance_km": 0.20643819444444447,
+          "mean_speed_kph": 5.505018518518519,
+          "p95_speed_kph": 42.48885,
+          "stopped_fraction": 0.6666666666666666,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 55.162,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.45321054,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09064211,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90642109,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09064211,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 75.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1714_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1714.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 60.474000000000004,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.3166791666666666,
+          "mean_speed_kph": 26.333583333333333,
+          "p95_speed_kph": 57.47659999999999,
+          "stopped_fraction": 0.19444444444444445,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 60.474000000000004,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.24804048,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.33072064,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.24804048,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.08268016,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.16536032,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.57876112,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74412144,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.49608096,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74412144,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90948176,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.8268016,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.99216192,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90948176,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.57876112,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.08268016,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1714_001440_001620",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1714.csv",
+        "source_start_s": 1440.0,
+        "source_end_s": 1620.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 83.7775,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 3.211582175925926,
+          "mean_speed_kph": 64.23164351851852,
+          "p95_speed_kph": 82.44,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.08333333333333333,
+          "max_speed_kph": 83.7775,
+          "window_heuristic_class": "general",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.89522843,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.71618275,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.47745516,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.35809137,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.47745516,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.59681895,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89522843,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.95491033,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89522843,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.95491033,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83554654,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77586464,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83554654,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.71618275,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1714_002880_003060",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1714.csv",
+        "source_start_s": 2880.0,
+        "source_end_s": 3060.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 105.91,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 2.5722624999999995,
+          "mean_speed_kph": 51.445249999999994,
+          "p95_speed_kph": 97.83549999999998,
+          "stopped_fraction": 0.08333333333333333,
+          "high_speed_fraction": 0.1388888888888889,
+          "max_speed_kph": 105.91,
+          "window_heuristic_class": "general",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.0472099,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09441979,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.14162969,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18883958,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.47209895,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.51930885,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.56651874,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.61372864,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.66093853,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.70814843,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.9441979,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1905_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1905.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 60.17666666666667,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.348707986111111,
+          "mean_speed_kph": 26.974159722222222,
+          "p95_speed_kph": 59.1184,
+          "stopped_fraction": 0.3055555555555556,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 60.17666666666667,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 60.0
+          },
+          {
+            "speed_fraction": 0.33235473,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.4985321,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.16617737,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.33235473,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66470947,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83088683,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66470947,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83088683,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.91397552,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.9970642,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.74779815,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1905_001440_001620",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1905.csv",
+        "source_start_s": 1440.0,
+        "source_end_s": 1620.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 56.464999999999996,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 0.6849092592592592,
+          "mean_speed_kph": 13.698185185185185,
+          "p95_speed_kph": 54.465999999999994,
+          "stopped_fraction": 0.5555555555555556,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 56.464999999999996,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.70840344,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.88550429,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.97405472,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.53130258,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.08855043,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.08855043,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.26565129,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.08855043,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 60.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2281_000180_000360",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2281.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 360.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 58.8875,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 2.25705,
+          "mean_speed_kph": 45.141,
+          "p95_speed_kph": 57.6184,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 58.8875,
+          "window_heuristic_class": "general",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.08490766,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.50944598,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.76416897,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.50944598,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.16981533,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.6792613,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.84907663,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.93398429,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93398429,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.84907663,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2339_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2339.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 64.322,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.4020076388888887,
+          "mean_speed_kph": 28.040152777777774,
+          "p95_speed_kph": 63.495999999999995,
+          "stopped_fraction": 0.2222222222222222,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 64.322,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.0777339,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.2332017,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.38866951,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.2332017,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.1554678,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.62187121,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77733901,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.62187121,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77733901,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85507291,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.85507291,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.38866951,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2339_001440_001560",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2339.csv",
+        "source_start_s": 1440.0,
+        "source_end_s": 1560.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 12.192499999999999,
+        "stats": {
+          "duration_s": 120.0,
+          "distance_km": 0.06358055555555556,
+          "mean_speed_kph": 1.9074166666666668,
+          "p95_speed_kph": 8.332799999999999,
+          "stopped_fraction": 0.6666666666666666,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 12.192499999999999,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "general",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.41008817,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 40.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_0164_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_0164.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 68.0,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.6680555555555556,
+          "mean_speed_kph": 33.361111111111114,
+          "p95_speed_kph": 65.19999999999999,
+          "stopped_fraction": 0.2777777777777778,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 68.0,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 0.07352941,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.14705882,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.29411765,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.51470588,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.58823529,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.88235294,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.73529412,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.95588235,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.88235294,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1690_000180_000295",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1690.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 295.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 40.866,
+        "stats": {
+          "duration_s": 115.0,
+          "distance_km": 0.7558562500000001,
+          "mean_speed_kph": 23.66158695652174,
+          "p95_speed_kph": 36.10737499999999,
+          "stopped_fraction": 0.13043478260869565,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 40.866,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.85645769,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.61175549,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.73410659,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.61175549,
+            "hold_s": 40.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 15.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1775_000540_000720",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1775.csv",
+        "source_start_s": 540.0,
+        "source_end_s": 720.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 67.395,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 2.355727083333333,
+          "mean_speed_kph": 47.11454166666666,
+          "p95_speed_kph": 65.338,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 67.395,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.3709474,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.29675792,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.7418948,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.51932636,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89027376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96446324,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89027376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96446324,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.89027376,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.81608428,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.51932636,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66770532,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.59351584,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1816_000180_000360",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1816.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 360.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 54.912,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 0.7154747685185184,
+          "mean_speed_kph": 14.30949537037037,
+          "p95_speed_kph": 42.655199999999965,
+          "stopped_fraction": 0.19444444444444445,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 54.912,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.91054779,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.54632867,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.63738345,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.54632867,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.45527389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09105478,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.45527389,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.36421911,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18210956,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.09105478,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.27316434,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18210956,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2171_000180_000250",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2171.csv",
+        "source_start_s": 180.0,
+        "source_end_s": 250.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 45.3625,
+        "stats": {
+          "duration_s": 70.0,
+          "distance_km": 0.5042825231481481,
+          "mean_speed_kph": 25.93452976190476,
+          "p95_speed_kph": 42.044149999999995,
+          "stopped_fraction": 0.07142857142857142,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 45.3625,
+          "window_heuristic_class": "general",
+          "source_trip_class": "urban",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.99200882,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.33066961,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.1102232,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.44089281,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77156241,
+            "hold_s": 30.0
+          }
+        ]
+      },
+      {
+        "id": "reference_highway_train_000000_000180",
+        "source_file": "calibration/Highway_15deg_1s.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 82.69,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.7998708333333333,
+          "mean_speed_kph": 35.997416666666666,
+          "p95_speed_kph": 81.72,
+          "stopped_fraction": 0.1,
+          "high_speed_fraction": 0.07777777777777778,
+          "max_speed_kph": 82.69,
+          "window_heuristic_class": "general",
+          "source_trip_class": "highway",
+          "source_classification_basis": "original_Highway_filename_first60pct"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0604668,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.12093361,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.42326763,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18140041,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.60466804,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.48373443,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66513484,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.60466804,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66513484,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.60466804,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.18140041,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0604668,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0604668,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90700206,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.96746886,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1122_000000_000180",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1122.csv",
+        "source_start_s": 0.0,
+        "source_end_s": 180.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 74.875,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 1.4356587962962961,
+          "mean_speed_kph": 28.71317592592592,
+          "p95_speed_kph": 72.55983333333333,
+          "stopped_fraction": 0.25,
+          "high_speed_fraction": 0.0,
+          "max_speed_kph": 74.875,
+          "window_heuristic_class": "urban",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.06677796,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.13355593,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.26711185,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.06677796,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.80133556,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66777963,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.86811352,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.93489149,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.80133556,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.13355593,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.0,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.06677796,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.33388982,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66777963,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1490_001620_001800",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1490.csv",
+        "source_start_s": 1620.0,
+        "source_end_s": 1800.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 119.75,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 5.012234375,
+          "mean_speed_kph": 100.2446875,
+          "p95_speed_kph": 119.7264,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 1.0,
+          "max_speed_kph": 119.75,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.79331942,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.70981211,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.66805846,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.75156576,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 50.0
+          },
+          {
+            "speed_fraction": 0.91858038,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75156576,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79331942,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.83507307,
+            "hold_s": 30.0
+          },
+          {
+            "speed_fraction": 0.79331942,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.75156576,
+            "hold_s": 10.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_1871_001080_001260",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_1871.csv",
+        "source_start_s": 1080.0,
+        "source_end_s": 1260.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 122.272,
+        "stats": {
+          "duration_s": 180.0,
+          "distance_km": 4.498210185185186,
+          "mean_speed_kph": 89.96420370370372,
+          "p95_speed_kph": 121.21,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.7222222222222222,
+          "max_speed_kph": 122.272,
+          "window_heuristic_class": "highway",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.73606386,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.77695629,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85874117,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.94052604,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.98141848,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.94052604,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.98141848,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.94052604,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.8996336,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.73606386,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.61338655,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.32713949,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.20446218,
+            "hold_s": 20.0
+          }
+        ]
+      },
+      {
+        "id": "id1_train_2314_000720_000855",
+        "source_file": "datasets/tum_uds/prepared/trips/id1_train_2314.csv",
+        "source_start_s": 720.0,
+        "source_end_s": 855.0,
+        "source_split": "train",
+        "observed_max_speed_kph": 93.89,
+        "stats": {
+          "duration_s": 135.0,
+          "distance_km": 2.818700347222222,
+          "mean_speed_kph": 75.16534259259258,
+          "p95_speed_kph": 87.735,
+          "stopped_fraction": 0.0,
+          "high_speed_fraction": 0.25925925925925924,
+          "max_speed_kph": 93.89,
+          "window_heuristic_class": "general",
+          "source_trip_class": "highway",
+          "source_classification_basis": "whole_trip_speed_heuristic"
+        },
+        "anchors": [
+          {
+            "speed_fraction": 0.63904569,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.6922995,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74555331,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79880711,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.74555331,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.85206092,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 0.79880711,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.74555331,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.79880711,
+            "hold_s": 10.0
+          },
+          {
+            "speed_fraction": 0.90531473,
+            "hold_s": 20.0
+          },
+          {
+            "speed_fraction": 1.0,
+            "hold_s": 5.0
+          }
+        ]
+      }
+    ]
+  }
+}

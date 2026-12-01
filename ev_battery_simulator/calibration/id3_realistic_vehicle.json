@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "accepted": true,
+  "adoption_reason": "Required separation of non-thermal auxiliary baseline from explicit cooling; not a claim of improved legacy holdout accuracy",
+  "improves_legacy_accuracy": false,
+  "improves_explicit_cooling_baseline": true,
+  "mass_kg": 1820.0,
+  "road_load_f0_n": 110.0,
+  "road_load_f1_n_per_kph": 0.855,
+  "road_load_f2_n_per_kph2": 0.02445,
+  "drivetrain_efficiency": 0.8603810974214949,
+  "regen_efficiency": 0.9499999999999998,
+  "auxiliary_offset_w": 1227.596212818989,
+  "max_regen_kw": 75.0,
+  "auxiliary_default_w": 1927.596212818989,
+  "vehicle_overrides": {
+    "mass_kg": 1820.0,
+    "road_load_f0_n": 110.0,
+    "road_load_f1_n_per_kph": 0.855,
+    "road_load_f2_n_per_kph2": 0.02445,
+    "drivetrain_efficiency": 0.8603810974214949,
+    "regen_efficiency": 0.9499999999999998,
+    "auxiliary_offset_w": 1227.596212818989,
+    "auxiliary_power_w": 1927.596212818989,
+    "max_regen_kw": 75.0
+  },
+  "highway_train_end_s": 6162.0,
+  "metrics": {
+    "train": {
+      "legacy_no_explicit_cooling": {
+        "n": 6162,
+        "mae": 3.7516769132098573,
+        "rmse": 5.495584459532902,
+        "bias": 1.0809945709473945
+      },
+      "legacy_plus_explicit_cooling": {
+        "n": 6162,
+        "mae": 3.773499261566759,
+        "rmse": 5.513329307081441,
+        "bias": 1.1452241346762728
+      },
+      "recalibrated_with_explicit_cooling": {
+        "n": 6162,
+        "mae": 3.760467154309633,
+        "rmse": 5.504117085101219,
+        "bias": 1.0972122296037352
+      },
+      "mean_cooling_electric_w": 64.2295637288784
+    },
+    "holdout": {
+      "legacy_no_explicit_cooling": {
+        "n": 4108,
+        "mae": 3.8298832575560686,
+        "rmse": 5.57689253999191,
+        "bias": 1.5188605161153537
+      },
+      "legacy_plus_explicit_cooling": {
+        "n": 4108,
+        "mae": 3.9192595340439444,
+        "rmse": 5.650361918794567,
+        "bias": 1.753979750271485
+      },
+      "recalibrated_with_explicit_cooling": {
+        "n": 4108,
+        "mae": 3.9017316584047075,
+        "rmse": 5.636163400559787,
+        "bias": 1.7062698680519188
+      },
+      "mean_cooling_electric_w": 235.11923415613097
+    }
+  },
+  "id1_endpoint_summary": {
+    "train": {
+      "trips": 31,
+      "legacy_mae_pp": 1.3264158622977293,
+      "recalibrated_mae_pp": 1.346192535449338,
+      "temperature_above_setpoint_sample_fraction": 0.06677058976357496
+    },
+    "holdout": {
+      "trips": 17,
+      "legacy_mae_pp": 0.830357309835926,
+      "recalibrated_mae_pp": 0.8410538051056549,
+      "temperature_above_setpoint_sample_fraction": 0.006593406593406593
+    }
+  },
+  "id1_endpoints": [
+    {
+      "session": 164,
+      "split": "train",
+      "measured_soc_change_pp": -0.8000000000000114,
+      "legacy_error_pp": 0.3985343447181223,
+      "recalibrated_error_pp": 0.40227799980533696,
+      "samples": 46,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 208,
+      "split": "train",
+      "measured_soc_change_pp": -14.400000000000006,
+      "legacy_error_pp": 4.842309224390208,
+      "recalibrated_error_pp": 4.863863084331538,
+      "samples": 224,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 286,
+      "split": "train",
+      "measured_soc_change_pp": -0.7999999999999972,
+      "legacy_error_pp": 0.1121684367114465,
+      "recalibrated_error_pp": 0.11866200059380738,
+      "samples": 76,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 459,
+      "split": "train",
+      "measured_soc_change_pp": -2.0,
+      "legacy_error_pp": 0.48876250869655435,
+      "recalibrated_error_pp": 0.4982316341445914,
+      "samples": 100,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1122,
+      "split": "train",
+      "measured_soc_change_pp": -29.6,
+      "legacy_error_pp": 2.922710345584356,
+      "recalibrated_error_pp": 3.0008145914641773,
+      "samples": 799,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 296
+    },
+    {
+      "session": 1173,
+      "split": "train",
+      "measured_soc_change_pp": -9.599999999999998,
+      "legacy_error_pp": 0.3782078815502121,
+      "recalibrated_error_pp": 0.40840544380640864,
+      "samples": 289,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1490,
+      "split": "train",
+      "measured_soc_change_pp": -17.599999999999994,
+      "legacy_error_pp": 0.8534239406484687,
+      "recalibrated_error_pp": 0.8995158473000728,
+      "samples": 490,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1598,
+      "split": "train",
+      "measured_soc_change_pp": -45.6,
+      "legacy_error_pp": 7.206205822738809,
+      "recalibrated_error_pp": 7.288682066423576,
+      "samples": 874,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1621,
+      "split": "train",
+      "measured_soc_change_pp": -4.799999999999997,
+      "legacy_error_pp": 0.5931597000328805,
+      "recalibrated_error_pp": 0.6116175799345038,
+      "samples": 208,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1649,
+      "split": "train",
+      "measured_soc_change_pp": -4.0,
+      "legacy_error_pp": 0.7165595406738725,
+      "recalibrated_error_pp": 0.7375574652243286,
+      "samples": 244,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1690,
+      "split": "train",
+      "measured_soc_change_pp": -0.4000000000000057,
+      "legacy_error_pp": -0.11170345087758926,
+      "recalibrated_error_pp": -0.10672678729687701,
+      "samples": 60,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1714,
+      "split": "train",
+      "measured_soc_change_pp": -13.599999999999994,
+      "legacy_error_pp": 1.156870609398835,
+      "recalibrated_error_pp": 1.2133544677875179,
+      "samples": 646,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1742,
+      "split": "train",
+      "measured_soc_change_pp": -6.799999999999997,
+      "legacy_error_pp": 2.7004286353203826,
+      "recalibrated_error_pp": 2.7223853085687653,
+      "samples": 252,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1775,
+      "split": "train",
+      "measured_soc_change_pp": -1.5999999999999943,
+      "legacy_error_pp": -0.20495146844869638,
+      "recalibrated_error_pp": -0.19044167025317615,
+      "samples": 168,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1816,
+      "split": "train",
+      "measured_soc_change_pp": -0.8000000000000114,
+      "legacy_error_pp": 0.17262581556710266,
+      "recalibrated_error_pp": 0.1788918707245356,
+      "samples": 77,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1848,
+      "split": "train",
+      "measured_soc_change_pp": -6.0,
+      "legacy_error_pp": -1.065525009150993,
+      "recalibrated_error_pp": -1.0498779260302014,
+      "samples": 156,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 70
+    },
+    {
+      "session": 1871,
+      "split": "train",
+      "measured_soc_change_pp": -15.599999999999994,
+      "legacy_error_pp": 1.6644012263380112,
+      "recalibrated_error_pp": 1.7017585742728034,
+      "samples": 401,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 74
+    },
+    {
+      "session": 1905,
+      "split": "train",
+      "measured_soc_change_pp": -6.799999999999997,
+      "legacy_error_pp": 0.1873901296129583,
+      "recalibrated_error_pp": 0.22477595901781466,
+      "samples": 449,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1948,
+      "split": "train",
+      "measured_soc_change_pp": -0.4000000000000057,
+      "legacy_error_pp": -0.6615663353931804,
+      "recalibrated_error_pp": -0.6547159379323189,
+      "samples": 79,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 1975,
+      "split": "train",
+      "measured_soc_change_pp": -2.4000000000000057,
+      "legacy_error_pp": 0.07416275450792442,
+      "recalibrated_error_pp": 0.0780864713322873,
+      "samples": 37,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2006,
+      "split": "train",
+      "measured_soc_change_pp": -2.799999999999997,
+      "legacy_error_pp": 0.3938438795440855,
+      "recalibrated_error_pp": 0.3989035591965111,
+      "samples": 52,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2026,
+      "split": "train",
+      "measured_soc_change_pp": -17.199999999999996,
+      "legacy_error_pp": 0.015853277732119864,
+      "recalibrated_error_pp": 0.05879025140529137,
+      "samples": 438,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2064,
+      "split": "train",
+      "measured_soc_change_pp": -7.200000000000003,
+      "legacy_error_pp": 1.4317385704765444,
+      "recalibrated_error_pp": 1.4396466217719972,
+      "samples": 69,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 39
+    },
+    {
+      "session": 2083,
+      "split": "train",
+      "measured_soc_change_pp": -0.40000000000000036,
+      "legacy_error_pp": -0.022778725557322965,
+      "recalibrated_error_pp": -0.018437403539698527,
+      "samples": 45,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 35
+    },
+    {
+      "session": 2102,
+      "split": "train",
+      "measured_soc_change_pp": -4.0,
+      "legacy_error_pp": 0.5076742889381536,
+      "recalibrated_error_pp": 0.5151268382530736,
+      "samples": 69,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2136,
+      "split": "train",
+      "measured_soc_change_pp": -0.8000000000000114,
+      "legacy_error_pp": 0.3970204055879387,
+      "recalibrated_error_pp": 0.40035948698739215,
+      "samples": 41,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2171,
+      "split": "train",
+      "measured_soc_change_pp": -0.4000000000000057,
+      "legacy_error_pp": -0.05326886421086657,
+      "recalibrated_error_pp": -0.04898726635826006,
+      "samples": 51,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2217,
+      "split": "train",
+      "measured_soc_change_pp": -19.599999999999994,
+      "legacy_error_pp": 4.206337030758608,
+      "recalibrated_error_pp": 4.25090440896307,
+      "samples": 446,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2281,
+      "split": "train",
+      "measured_soc_change_pp": -8.0,
+      "legacy_error_pp": 0.9238485929519102,
+      "recalibrated_error_pp": 0.9522084810911631,
+      "samples": 327,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2314,
+      "split": "train",
+      "measured_soc_change_pp": -11.199999999999989,
+      "legacy_error_pp": 5.105257001450249,
+      "recalibrated_error_pp": 5.121252812559062,
+      "samples": 172,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2339,
+      "split": "train",
+      "measured_soc_change_pp": -7.599999999999994,
+      "legacy_error_pp": 1.54960391366121,
+      "recalibrated_error_pp": 1.5767087825593125,
+      "samples": 313,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2340,
+      "split": "holdout",
+      "measured_soc_change_pp": -5.6000000000000085,
+      "legacy_error_pp": 0.4060595545364887,
+      "recalibrated_error_pp": 0.4348779482633365,
+      "samples": 331,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2371,
+      "split": "holdout",
+      "measured_soc_change_pp": -4.0,
+      "legacy_error_pp": 1.0072475394616935,
+      "recalibrated_error_pp": 1.016620953150535,
+      "samples": 101,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2404,
+      "split": "holdout",
+      "measured_soc_change_pp": -0.7999999999999972,
+      "legacy_error_pp": 0.1781770180081773,
+      "recalibrated_error_pp": 0.1847354720876131,
+      "samples": 76,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2438,
+      "split": "holdout",
+      "measured_soc_change_pp": -0.7999999999999972,
+      "legacy_error_pp": 0.2044005240064024,
+      "recalibrated_error_pp": 0.21267079358856367,
+      "samples": 90,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2465,
+      "split": "holdout",
+      "measured_soc_change_pp": -1.2000000000000028,
+      "legacy_error_pp": 0.26899446576506447,
+      "recalibrated_error_pp": 0.27483870176970726,
+      "samples": 67,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2486,
+      "split": "holdout",
+      "measured_soc_change_pp": -0.3999999999999915,
+      "legacy_error_pp": -0.03708812915062265,
+      "recalibrated_error_pp": -0.0326550295861745,
+      "samples": 53,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2507,
+      "split": "holdout",
+      "measured_soc_change_pp": -6.0,
+      "legacy_error_pp": -2.182927389204062,
+      "recalibrated_error_pp": -2.1629744865448597,
+      "samples": 206,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 18
+    },
+    {
+      "session": 2528,
+      "split": "holdout",
+      "measured_soc_change_pp": -1.2000000000000028,
+      "legacy_error_pp": 0.30667176199055657,
+      "recalibrated_error_pp": 0.31435880019441875,
+      "samples": 94,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2576,
+      "split": "holdout",
+      "measured_soc_change_pp": -6.799999999999997,
+      "legacy_error_pp": 2.3433862001912473,
+      "recalibrated_error_pp": 2.3588920515956078,
+      "samples": 178,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2590,
+      "split": "holdout",
+      "measured_soc_change_pp": -1.1999999999999993,
+      "legacy_error_pp": 0.3250669147122712,
+      "recalibrated_error_pp": 0.330700528841284,
+      "samples": 59,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2622,
+      "split": "holdout",
+      "measured_soc_change_pp": -5.600000000000001,
+      "legacy_error_pp": 0.6722515793478214,
+      "recalibrated_error_pp": 0.6906704132404,
+      "samples": 190,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2649,
+      "split": "holdout",
+      "measured_soc_change_pp": -8.399999999999999,
+      "legacy_error_pp": 2.052368137894293,
+      "recalibrated_error_pp": 2.064748421639977,
+      "samples": 120,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2666,
+      "split": "holdout",
+      "measured_soc_change_pp": -11.2,
+      "legacy_error_pp": 0.9405631031003914,
+      "recalibrated_error_pp": 0.9927385262488571,
+      "samples": 539,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2683,
+      "split": "holdout",
+      "measured_soc_change_pp": -6.0,
+      "legacy_error_pp": 1.0880220840211674,
+      "recalibrated_error_pp": 1.1105027210899303,
+      "samples": 250,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2714,
+      "split": "holdout",
+      "measured_soc_change_pp": -0.40000000000000036,
+      "legacy_error_pp": -0.22813653946928625,
+      "recalibrated_error_pp": -0.22041816195141017,
+      "samples": 80,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2773,
+      "split": "holdout",
+      "measured_soc_change_pp": 0.0,
+      "legacy_error_pp": -0.1907111589998204,
+      "recalibrated_error_pp": -0.18745386142832923,
+      "samples": 38,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    },
+    {
+      "session": 2813,
+      "split": "holdout",
+      "measured_soc_change_pp": -5.600000000000001,
+      "legacy_error_pp": 1.6840021673513776,
+      "recalibrated_error_pp": 1.7080578155751294,
+      "samples": 258,
+      "measured_cell_temp_max_above_cooling_setpoint_samples": 0
+    }
+  ],
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 4,
+    "cost": 1871.7835822194104,
+    "lower_bounds": [
+      0.6,
+      0.1,
+      -500.0
+    ],
+    "upper_bounds": [
+      0.99,
+      0.95,
+      3000.0
+    ],
+    "parameters": [
+      "drivetrain_efficiency",
+      "regen_efficiency",
+      "auxiliary_offset_w"
+    ],
+    "bound_hits": [
+      "regen_efficiency"
+    ]
+  },
+  "selection": {
+    "method": "One fixed1820kg candidate; fit TRAIN only; no holdout retuning; deployment prioritizes required electrical cooling accounting",
+    "acceptance": "Improves explicit-cooling baseline and ID1 endpoint MAE worsening <=0.05pp; legacy uncoupled accuracy tradeoff disclosed",
+    "id1_endpoint_allowance_pp": 0.05
+  },
+  "auxiliary_measured_train_median_w": 700.0,
+  "source_sha256": {
+    "calibration/id3_vehicle.json": "d8d64b49e96f726ac80024555661eea565335585f896f81931e368d6d428cba5",
+    "calibration/id3_cell.json": "ec4a792400acd46c42bad83a82ad421219664d7b0fec9d4e4290eb322b36dfea",
+    "calibration/id3_realistic_thermal.json": "005f13b6b1e21000c230b168c597a061892b3f3b709671310517d62d2929a7a7",
+    "calibration/Highway_15deg_1s.csv": "ab5badd383b515ec2e0ef98877f128ba5eb8ee3147f9d18d5d004843941a79f9",
+    "calibration/realistic_thermal_Highway_15deg_1s_comparison.csv": "14cc59bf7f9e6812f1398722b54b406734a21cc9a33f4e92db5446e0fb98300a",
+    "datasets/tum_uds/prepared/trip_index.json": "ba892dad4e854d02496252afa4a8ab485875269595acbd49bb28f9e09f13c652"
+  },
+  "limitations": [
+    "Vehicle mass remains1820kg specific unloaded2022 reference; no claim of average loaded vehicle mass.",
+    "The separate2024 test mass2016.3kg includes another test setup and was not silently transferred.",
+    "Explicit cooler electricity is from fitted thermal replay, not a separately measured cooling electrical trace.",
+    "Residual auxiliary offset is refit jointly so old fitted total residual is not simply added unchanged to cooling.",
+    "Observed hv_aux signal component boundary is not fully identified; residual is effective nonthermal load, not a measured component sum.",
+    "ID1 endpoint fitting assumes zero additional cooling; samples above cooling threshold are counted and this approximation remains a gap.",
+    "ID1 has no measured pack current; endpoint errors use the legacy voltage/capacity proxy, not full runtime validation.",
+    "Regenerative efficiency can reach its0.95 upper bound; no OEM motor efficiency map is inferred.",
+    "75kW regeneration cap is retained as an explicit assumption.",
+    "Early ID1 sessions164/208 contain sub10W auxiliary values despite declaredW units; no unverified unit rescaling is applied.",
+    "Static residual-load fit is not a validated temperature-dependent HVAC model."
+  ]
+}

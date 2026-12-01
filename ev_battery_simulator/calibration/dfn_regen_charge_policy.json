@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "policy_id": "dfn_predictive_voltage_regen_v2",
+  "reviewed_at": "2026-11-04",
+  "evidence_status": "Separate drive SOC policy and physically enforced DFN trial voltage ceiling; numerical SOC taper and temperature map remain unvalidated engineering assumptions",
+  "application_scope": "DFN drive regenerative-charge limit; external charge/rest retain the original below-zero block and user charge target",
+  "input_temperature": "Lowest battery-cell temperature in degC from the existing observation layer; not ambient temperature",
+  "input_soc": "Existing BMS SOC estimate in percent; not private electrochemical SOC",
+  "output": "Provisional positive pack-current magnitude after temperature/SOC/current guards, plus a required DFN trial voltage ceiling; voltage_guard_factor1 is not permission to bypass that physical constraint",
+  "temperature_knots_c": [
+    -15,
+    -10,
+    -5,
+    0,
+    10,
+    20
+  ],
+  "soc_knots_pct": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    90,
+    100
+  ],
+  "charge_current_factors": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0.1,
+      0.1,
+      0.08,
+      0.05,
+      0.015,
+      0,
+      0
+    ],
+    [
+      0.2,
+      0.2,
+      0.18,
+      0.12,
+      0.05,
+      0.015,
+      0
+    ],
+    [
+      0.4,
+      0.4,
+      0.35,
+      0.25,
+      0.12,
+      0.03,
+      0
+    ],
+    [
+      0.8,
+      0.8,
+      0.75,
+      0.65,
+      0.4,
+      0.1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "interpolation": "Bilinear in temperature and SOC; clamp to nearest endpoint outside table",
+  "combination": "DFN drive provisional current: pack_max_charge_a * min(approximate_temperature_soc_factor, independent_95_to_100_SOC_taper); actual accepted current must also satisfy trial-cell-terminal-voltage<=4.2V with rollback. External charge/rest use unchanged target_SOC_guard and original0.15V proportional voltage guard.",
+  "numeric_origin": "Temperature grid and SOC95..100 taper are retained without refitting. The retained native DFN4.2V ceiling and measured TRAIN group-voltage range motivate a voltage feasibility constraint, not an OEM current map. The old0.15V multiplier is removed only for DFNdrive because it rejects already observed regenerative acceptance.",
+  "qualitative_reference": {
+    "title": "Range Extension via Electrothermal Recuperation",
+    "authors": "Steinstraeter et al.",
+    "year": 2020,
+    "url": "https://www.mdpi.com/2032-6653/11/2/41",
+    "doi": "10.3390/wevj11020041",
+    "location": "Section3.2, Figure5, PDF page8",
+    "vehicle": "BMW i3, not the project's VW ID3",
+    "measured_temperature_range_c": [
+      -10,
+      18
+    ],
+    "measured_soc_range_pct": [
+      16.5,
+      87.1
+    ],
+    "measurement_count": 282,
+    "scope": "Supports only qualitative temperature/SOC dependence of regenerative charge acceptance; does not substantiate this table's numerical values"
+  },
+  "limitations": [
+    "Observed regenerative current above85% refutes the old shared charge-target cutoff, but observed current is demand and does not identify the maximum allowed current.",
+    "The95..100% taper is an explicit engineering assumption, not a measured ID.3 OEM map or a universal EV average.",
+    "Current and physical trial-voltage constraints are retained. The old0.15V linear current multiplier is removed only for DFNdrive; external charge/rest and legacy2RC keep it unchanged.",
+    "The old manually selected temperature-SOC factors are retained without pretending to fit cold or hot ID.3 behavior from the warm TRAIN trace.",
+    "The TRAIN trace covers warm battery-sensor means23.76..32.06C; neither a cold/hot limit map nor pulse-duration/plating safety is identified.",
+    "External charging below0C remains conservatively blocked; the user charge target remains active only for external charge/rest guards.",
+    "At and above20C the approximate temperature grid clamps to the original warm row; no hot protection or OEM thermal control map is added.",
+    "Policy coefficients do not supply degradation, RUL, or safe real battery charging specifications.",
+    "Voltage factor1 in the provisional current helper MUST be paired with the returned predictive_voltage_ceiling_v in the DFN adapter. It is not an unconstrained voltage bypass.",
+    "The4.2V boundary is the retained numerical DFN event and agrees with the warm TRAIN observed group-voltage maximum; it is not asserted to be a recovered manufacturer full-cell specification or a plating-safe current envelope.",
+    "Sequential group-voltage logging does not expose a simultaneous108-group maximum. Forward-filling all groups produces70.8..81.1s worst ages in TRAIN; do not use their held sum as synchronous voltage ground truth."
+  ],
+  "model_scope": "DFN only; legacy Thevenin remains on unchanged regen_charge_policy.json",
+  "drive_soc_guard": {
+    "taper_start_pct": 95.0,
+    "stop_pct": 100.0,
+    "source_kind": "unfitted_engineering_boundary_rule_not_OEM_map",
+    "interpretation": "No charge_target_soc_pct cutoff during drive. Full permission by SOC alone through95%; linear taper to zero at100%; physical trial-voltage/current/temperature constraints can limit earlier."
+  },
+  "drive_voltage_control": {
+    "method": "DFN_trial_endpoint_ceiling",
+    "upper_voltage_v": 4.2,
+    "required_caller_action": "Trial the requested held current; accept only a full interval satisfying every DFN cell-voltage ceiling; rollback and reduce charging magnitude if infeasible. Preserve native solver events and never accept a partially advanced trial as a full interval.",
+    "pre_step_voltage_rule": "Do not reject from the previously loaded voltage alone; the endpoint trial decides feasibility with the proposed current.",
+    "source_kind": "retained_DFN_upper_event_and_warm_TRAIN_observation_NOT_OEM_specification",
+    "source_scope": "Highway15deg raw0<=t<6000s only; no voltage boundary fit, no later or30C holdout used",
+    "temperature_soc_current_rules": "Unchanged temperature-by-SOC table,95..100 SOC taper and configured300A maximum; external charging untouched",
+    "plating_scope": "Full-cell voltage feasibility is not an identified E78 anode-potential or plating-safe current limit."
+  },
+  "voltage_control_train_diagnosis": {
+    "artifact": "outputs/dfn_voltage_soc_regen_20261104/regen_train/assessment.json",
+    "raw_source_sha256": "9068c43cc6767a19d8b3799728a4dc8055e4b0e3121241b0726a4cb4546ba937",
+    "raw_source_rows_read": 60000,
+    "raw_source_relative_range_s": [0.0, 5999.9],
+    "one_second_intervals": 5999,
+    "measured_native_regen_kwh": 6.056420335055556,
+    "unchanged_vehicle_requested_regen_kwh": 5.514061655611524,
+    "measured_state_old_guard_proxy_regen_kwh": 5.2060813272178565,
+    "old_linear_voltage_guard_proxy_loss_kwh": 0.3079803283936675,
+    "observed_acceptance_exceeds_old_guard_by_5a_intervals": 75,
+    "observed_group_voltage_max_v": 4.2,
+    "interpretation": "Measured-state algebraic diagnosis, not a new dynamicDFN result or OEM map. The available contemporaneous voltage subset gives an optimistic lower bound on true full-pack highest voltage, yet the old guard already rejects measured currents. Separate vehicle-demand residual remains; no efficiency/current-map fit was made."
+  },
+  "legacy_temperature_policy_sha256": "6624528584a51d2fcbb18238c7850ec7b89c0af3cc1f1a2f720138f470a5b294",
+  "train_observation_check": {
+    "source": "calibration/Highway_15deg_1s.csv",
+    "source_sha256": "ab5badd383b515ec2e0ef98877f128ba5eb8ee3147f9d18d5d004843941a79f9",
+    "paper_doi": "10.1016/j.etran.2022.100167",
+    "source_catalogue": "https://mediatum.ub.tum.de/1656314",
+    "time_window_s": [
+      0,
+      6000
+    ],
+    "endpoint_included": true,
+    "samples": 6001,
+    "negative_current_definition": "measured_current_a < -0.5A; observed demand, not identified admissible-current maximum",
+    "negative_current_samples": 1303,
+    "SOC_range_pct": [
+      48.8,
+      96.0
+    ],
+    "pack_sensor_mean_temperature_range_c": [
+      23.75947368421052,
+      32.05947368421053
+    ],
+    "SOC_bins": [
+      {
+        "soc_interval_pct": [
+          80,
+          85
+        ],
+        "negative_current_samples": 221,
+        "maximum_observed_charge_magnitude_a": 206.24
+      },
+      {
+        "soc_interval_pct": [
+          85,
+          90
+        ],
+        "negative_current_samples": 64,
+        "maximum_observed_charge_magnitude_a": 146.5
+      },
+      {
+        "soc_interval_pct": [
+          90,
+          95
+        ],
+        "negative_current_samples": 58,
+        "maximum_observed_charge_magnitude_a": 121.15
+      },
+      {
+        "soc_interval_pct": [
+          95,
+          100
+        ],
+        "negative_current_samples": 54,
+        "maximum_observed_charge_magnitude_a": 70.3199999999999
+      }
+    ],
+    "use": "Demonstrates that observed regenerative current persists above85% and above95%; no current-limit fit performed",
+    "excluded": "All timestamps after6000s and all validation replay windows excluded from this policy construction"
+  },
+  "primary_references": [
+    {
+      "title": "Wassiliadis et al.2022 ID.3 actual vehicle and cell measurements",
+      "url": "https://doi.org/10.1016/j.etran.2022.100167"
+    },
+    {
+      "title": "Volkswagen recuperation and coasting strategy",
+      "url": "https://www.volkswagen-newsroom.com/en/press-releases/brake-or-coast-the-id4s-intelligent-energy-recuperation-concept-6658"
+    },
+    {
+      "title": "Tesla official manual cold or full battery restriction, qualitative cross-vehicle context only",
+      "url": "https://www.tesla.com/ownersmanual/model3/en_au/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html"
+    }
+  ]
+}

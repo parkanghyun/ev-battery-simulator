@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "policy_id": "m50t_conservative_research_regen_v1",
+  "temperature_knots_c": [
+    -20,
+    -0.001,
+    0,
+    10,
+    20,
+    40,
+    45,
+    45.001,
+    60
+  ],
+  "soc_knots_pct": [
+    0,
+    80,
+    95,
+    100
+  ],
+  "charge_current_factors": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0.2,
+      0.2,
+      0.1,
+      0
+    ],
+    [
+      0.7,
+      0.7,
+      0.4,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0.2,
+      0.2,
+      0.1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "drive_soc_guard": {
+    "taper_start_pct": 95.0,
+    "stop_pct": 100.0
+  },
+  "drive_voltage_control": {
+    "method": "DFN_trial_endpoint_ceiling",
+    "upper_voltage_v": 4.18
+  },
+  "temperature_limits_c": [
+    0,
+    45
+  ],
+  "manufacturer_charge_current_a_per_cell": 3.395,
+  "manufacturer_discharge_current_a_per_cell": 7.275,
+  "numeric_origin": "Conservative research taper inside reported M50T charge-temperature/current limits; numerical taper not an OEM map.",
+  "current_limit_basis": "Configured pack limit108.64A=32*3.395A; independent DFN endpoint-voltage guard required.",
+  "specification_evidence": "datasets/m50t_evidence_catalog.json; M50T manufacturer specification cited by acquired experimental sources",
+  "limitations": [
+    "Not a measured regenerative-current map or a real-battery safety controller.",
+    "Cell voltage feasibility does not establish anode-potential/plating-safe current.",
+    "No E78 warm-vehicle current-limit fit is reused for this cell."
+  ]
+}

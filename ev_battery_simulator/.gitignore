@@ -1,0 +1,13 @@
+.venv/
+.tmp/
+.test_tmp/
+history/
+__pycache__/
+*.pyc
+runs/
+outputs/
+datasets/tum_uds/raw/*.parquet
+datasets/tum_uds/prepared/*.parquet
+datasets/id3_reference/*.csv
+datasets/id3_reference/*.mat
+*.partial

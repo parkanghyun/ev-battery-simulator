@@ -1,0 +1,41 @@
+{
+  "mass_kg": 1820,
+  "road_load_f0_n": 110,
+  "road_load_f1_n_per_kph": 0.855,
+  "road_load_f2_n_per_kph2": 0.02445,
+  "drivetrain_efficiency": 0.8600494855541142,
+  "regen_efficiency": 0.9499999999999998,
+  "auxiliary_offset_w": 1267.1141463308632,
+  "auxiliary_default_w": 1967.1141463308632,
+  "max_regen_kw": 75,
+  "highway_train_end_s": 6162.0,
+  "metrics": {
+    "train": {
+      "before": {
+        "power_mae_kw": 4.507514680477117,
+        "power_rmse_kw": 6.954783954210879
+      },
+      "calibrated": {
+        "power_mae_kw": 3.751676913209857,
+        "power_rmse_kw": 5.495584459532902
+      }
+    },
+    "holdout": {
+      "before": {
+        "power_mae_kw": 4.4557675528365,
+        "power_rmse_kw": 6.983893373150291
+      },
+      "calibrated": {
+        "power_mae_kw": 3.8289052536120773,
+        "power_rmse_kw": 5.57637370730773
+      }
+    }
+  },
+  "notes": [
+    "Road-load is fixed to published ID.3 coefficients.",
+    "Efficiencies and auxiliary offset fitted jointly to highway first60% and ID1 train SOC endpoints.",
+    "ID1 current is unavailable; endpoint comparison uses model-derived current.",
+    "Unknown grade, wind, payload and changing HVAC cause unresolved errors.",
+    "One reference highway session split in time is not cross-vehicle validation."
+  ]
+}

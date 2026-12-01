@@ -1,0 +1,12 @@
+{
+  "r2_discharge_ohm": 0.0009431255277870302,
+  "r2_charge_ohm": 0.0010516771321635529,
+  "tau2_s": 1299.8695838751753,
+  "sources": "Highway first60% and separate 0-100% charging measurement",
+  "training_voltage_rmse_v": 1.3951272225244098,
+  "limitations": [
+    "Slow branch is an empirical concentration/polarization correction.",
+    "R2 is direction-dependent but not separately mapped by SOC/temperature.",
+    "10-80% used for development diagnostics; 40-80% reserved for final charge check."
+  ]
+}

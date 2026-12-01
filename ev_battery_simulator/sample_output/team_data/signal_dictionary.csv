@@ -1,0 +1,135 @@
+﻿column,unit,description
+timestamp_s,s,시뮬레이션 시작 후 경과 시간
+scenario_id,id,주행·충전 시나리오 ID
+origin_pack_id,id,원본 가상 팩 ID; 학습/시험 그룹 분리 기준
+phase,name,운전 구간 이름
+mode,enum,drive/rest/charge
+pack_voltage_v,V,버스 저항 전압 강하를 포함한 팩 단자 전압
+pack_current_a,A,"팩 전류; 방전 +, 충전/회생 -"
+pack_power_kw,kW,팩 전압 × 팩 전류; 방전 +
+soc_bms_pct,%,초기 추정값과 전류 적분에 의한 BMS SOC
+soc_display_pct,%,상하 여유 구간 매핑과 지연 필터를 적용한 표시 SOC
+battery_temp_max_c,degC,모듈 온도 센서 중 최고 온도
+battery_temp_min_c,degC,모듈 온도 센서 중 최저 온도
+cell_voltage_max_v,V,시리즈 전압 측정 그룹 중 최고 전압
+cell_voltage_min_v,V,시리즈 전압 측정 그룹 중 최저 전압
+cell_voltage_max_id,1-based group id,최고 전압 그룹 번호; 동률은 첫 번호
+cell_voltage_min_id,1-based group id,최저 전압 그룹 번호; 동률은 첫 번호
+soh_bms_pct,%,초기 진단 SOH 추정값 유지; 온라인 재추정 미구현
+cumulative_charge_ah,Ah,세션 시작부터 누적된 충전 전하량; 회생 포함
+cumulative_discharge_ah,Ah,세션 시작부터 누적된 방전 전하량
+cumulative_charge_kwh,kWh,팩 단자에서 누적된 충전 에너지; 회생 포함
+cumulative_discharge_kwh,kWh,팩 단자에서 누적된 방전 에너지
+charger_connected,0/1,외부 충전기 연결 여부
+is_charging,0/1,외부 충전기 연결 상태에서 실제로 배터리를 충전 중
+charge_type,enum,none/AC/DC
+charge_category,enum,none/slow_ac/fast_dc; 본 예제에서 정한 충전기 분류
+is_regenerating,0/1,주행 중 음의 팩 전류가 흐르는지
+speed_kph,km/h,주행 프로파일의 구간 종료 속도
+odometer_km,km,초기 주행거리 + 속도의 사다리꼴 적분
+ambient_temperature_c,degC,외기온/수동 열전달 경계 온도
+requested_pack_power_kw,kW,구동/충전/보조부하에서 요청한 배터리 전력
+friction_brake_power_kw,kW,회생으로 받지 못해 마찰제동으로 처리하는 기계적 전력
+power_limited,0/1,회생/충전 요청이 전류·SOC·전압 제한으로 줄어들었는지
+module_01_temperature_c,degC,모듈 대표 셀의 온도 센서 값
+module_02_temperature_c,degC,모듈 대표 셀의 온도 센서 값
+module_03_temperature_c,degC,모듈 대표 셀의 온도 센서 값
+module_04_temperature_c,degC,모듈 대표 셀의 온도 센서 값
+module_05_temperature_c,degC,모듈 대표 셀의 온도 센서 값
+module_06_temperature_c,degC,모듈 대표 셀의 온도 센서 값
+cell_001_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_002_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_003_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_004_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_005_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_006_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_007_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_008_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_009_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_010_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_011_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_012_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_013_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_014_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_015_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_016_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_017_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_018_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_019_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_020_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_021_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_022_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_023_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_024_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_025_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_026_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_027_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_028_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_029_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_030_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_031_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_032_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_033_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_034_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_035_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_036_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_037_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_038_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_039_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_040_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_041_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_042_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_043_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_044_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_045_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_046_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_047_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_048_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_049_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_050_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_051_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_052_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_053_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_054_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_055_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_056_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_057_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_058_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_059_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_060_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_061_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_062_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_063_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_064_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_065_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_066_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_067_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_068_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_069_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_070_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_071_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_072_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_073_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_074_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_075_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_076_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_077_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_078_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_079_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_080_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_081_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_082_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_083_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_084_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_085_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_086_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_087_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_088_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_089_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_090_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_091_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_092_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_093_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_094_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_095_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정
+cell_096_voltage_v,V,시리즈 그룹 전압; 모듈 내 동일 셀 가정

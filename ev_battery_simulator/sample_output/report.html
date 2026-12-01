@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>EV Battery Simulator · 결과</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f5;color:#163333;font:15px/1.65 "Segoe UI","Malgun Gothic",sans-serif}
+main{max-width:1180px;margin:auto;padding:35px 25px}h1{font-size:35px;line-height:1.2}h2{font-size:16px;margin:0 0 8px}
+.kicker{color:#167f70;font-size:12px;letter-spacing:2px;font-weight:800}.muted{color:#647877}
+.cards,.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:22px 0}
+.cards article,section{background:white;padding:22px;border:1px solid #d9e4e1;border-radius:14px}
+.number{font-size:30px;font-weight:750;color:#087d69}.notice{padding:17px 20px;background:#fff1d8;border-radius:10px}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}a{color:#087d69}.downloads a{padding:11px 16px;background:white;border:1px solid #c9ddd5;border-radius:8px;text-decoration:none}
+svg{width:100%;font:10px sans-serif;fill:#657875}code{overflow-wrap:anywhere}
+</style><main><div class="kicker">2026 CAPSTONE · PYBAMM EV PLANT</div>
+<h1>EV 배터리 시뮬레이션 결과</h1><p>ui_city_dc · 완료 · 25행 / 134항목</p>
+<div class="notice">가상 EV의 물리 계산 데이터입니다. 특정 실차를 검증·재현한 결과는 아닙니다.<br>
+BMS SOH는 초기 진단 추정값을 유지합니다. 온라인 SOH 재추정은 아직 구현하지 않았습니다.
+</div>
+<div class="cards">
+<article>팩 전압<div class="number">381.32 V</div>96S40P 팩 단자 기준</article>
+<article>현재 BMS SOC<div class="number">61.40%</div>표시 SOC 62.46%</article>
+<article>누적 주행거리<div class="number">0.780 km</div>경과 시간 240초</article>
+<article>충전 / 방전 에너지<div class="number">1.213 / 0.148</div>단위 kWh · 회생 충전 포함</article>
+</div><div class="downloads">
+<a href="team_data/obd_timeseries.csv">전체 OBD형 CSV</a><a href="team_data/cell_vit.csv">셀 기준 V/I/T CSV</a>
+<a href="team_data/signal_dictionary.csv">항목·단위 설명</a><a href="team_data/metadata.json">모델 가정·메타데이터</a>
+</div><div class="charts"><section><h2>팩 전압 · V</h2><svg viewBox="0 0 640 160" role="img" aria-label="pack_voltage_v"><path d="M20 20V130H625" fill="none" stroke="#d5e3e6"/><polyline points="20.00,109.36 45.00,123.67 70.00,114.78 95.00,108.91 120.00,108.27 145.00,110.80 170.00,126.58 195.00,130.00 220.00,122.38 245.00,109.27 270.00,107.31 295.00,110.75 320.00,111.75 345.00,111.71 370.00,111.68 395.00,111.66 420.00,52.36 445.00,47.34 470.00,42.90 495.00,39.60 520.00,37.05 545.00,34.98 570.00,33.22 595.00,31.61 620.00,30.00" fill="none" stroke="#158477" stroke-width="2.5"/><text x="24" y="17">381.32</text><text x="24" y="155">365.46</text><text x="480" y="155">240 s</text></svg></section><section><h2>팩 전류 · A (+방전 / −충전)</h2><svg viewBox="0 0 640 160" role="img" aria-label="pack_current_a"><path d="M20 20V130H625" fill="none" stroke="#d5e3e6"/><polyline points="20.00,53.85 45.00,35.66 70.00,48.64 95.00,56.13 120.00,56.35 145.00,52.72 170.00,32.62 195.00,30.00 220.00,41.44 245.00,58.38 270.00,59.57 295.00,54.21 320.00,52.72 345.00,52.72 370.00,52.72 395.00,52.72 420.00,130.00 445.00,128.10 470.00,127.95 495.00,127.81 520.00,127.71 545.00,127.63 570.00,127.57 595.00,127.51 620.00,127.46" fill="none" stroke="#d17c32" stroke-width="2.5"/><text x="24" y="17">40.21</text><text x="24" y="155">-128.40</text><text x="480" y="155">240 s</text></svg></section><section><h2>BMS SOC · %</h2><svg viewBox="0 0 640 160" role="img" aria-label="soc_bms_pct"><path d="M20 20V130H625" fill="none" stroke="#d5e3e6"/><polyline points="20.00,118.53 45.00,121.23 70.00,122.01 95.00,121.67 120.00,121.30 145.00,121.46 170.00,124.62 195.00,128.16 220.00,130.00 245.00,129.33 270.00,128.48 295.00,128.42 320.00,128.59 345.00,128.76 370.00,128.92 395.00,129.09 420.00,117.78 445.00,106.75 470.00,95.74 495.00,84.76 520.00,73.79 545.00,62.83 570.00,51.88 595.00,40.93 620.00,30.00" fill="none" stroke="#3969a4" stroke-width="2.5"/><text x="24" y="17">61.40</text><text x="24" y="155">59.82</text><text x="480" y="155">240 s</text></svg></section><section><h2>최고 모듈 온도 · °C</h2><svg viewBox="0 0 640 160" role="img" aria-label="battery_temp_max_c"><path d="M20 20V130H625" fill="none" stroke="#d5e3e6"/><polyline points="20.00,121.49 45.00,121.65 70.00,122.42 95.00,123.23 120.00,124.04 145.00,124.84 170.00,124.71 195.00,124.29 220.00,124.72 245.00,125.49 270.00,126.22 295.00,127.00 320.00,127.76 345.00,128.52 370.00,129.26 395.00,130.00 420.00,119.52 445.00,108.80 470.00,97.68 495.00,86.36 520.00,74.97 545.00,63.59 570.00,52.28 595.00,41.08 620.00,30.00" fill="none" stroke="#b95062" stroke-width="2.5"/><text x="24" y="17">35.75</text><text x="24" y="155">35.28</text><text x="480" y="155">240 s</text></svg></section></div>
+<section><h2>팀원에게 전달할 파일</h2><p><code>team_data/</code> 폴더를 전달하세요.
+팩 모델에는 전체 CSV를, 단일 셀 모델에는 셀 기준 V/I/T와 매핑 설명을 사용합니다.</p>
+<p>내부 상태는 <code>private/</code>에 분리했습니다. 학습 입력에 섞지 마세요.
+같은 원본 팩에서 나온 대표 셀과 반복 시나리오는 같은 학습·시험 그룹에 두세요.</p>
+<p class="muted">독립 계산 모델 6개 ·
+96S40P · 모듈 내 동일 셀 가정 ·
+전압·온도 차이는 모듈별 상태와 열경계 차이에서 발생합니다.</p></section></main></html>

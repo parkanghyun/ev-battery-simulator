@@ -1,0 +1,49 @@
+M50T 전환 검증 도구와 자료: 현재 적용 범위
+
+이 모듈은 기존 뽀삐 화면의 기본 E78 모델을 대체했다고 주장하지 않는다.
+M50T 목표 복합 음극 DFN 후보와 대표 집단 계산의 적용 가능성을 확인하는 연구용 단계다.
+기존 배터리 ID, 운행 이력, 설정, 실험 중단 표식은 그대로 보존한다.
+
+공개 출력은 기존 계약을 유지한다.
+vehicle_id,cycle_id,timestamp_s,voltage_v,current_a,temperature_c
+팩 전체 V/A, 초, 방전 양수·충전/회생 음수. SOH·내부 용량·노화 정답을 추가하지 않는다.
+노화 자료는 가상 배터리의 용량·저항 변화 근거다. 우리 쪽 SOH 예측기 추가가 아니다.
+
+실제로 확보한 자료
+- M50T 신품19셀: 용량/10초 DCIR 짝 관계. 측정 분포를 재표본하며32개를 독립 실측했다고 하지 않는다.
+- Kirkaldy:40셀/15조건/511RPT. 용량·0.1초 GITT 저항·실험 주기/경과일/충방전 Ah를 구분한다.
+- Kirkaldy 초기 C/10 C셀은 초기 유효 용량 맞춤용, D셀은 맞춤 동결 후 별도 셀 검사다.
+- Warwick 달력:117셀/39조건/용량626점. 0/25/45°C와13SOC 조건의 평균·표준편차 자료.
+- Stanford UDDS:선택한3셀/26개 실측 진단은 외부 비교용이다. 모르는 EFC/주기를 만들어 넣지 않는다.
+- Ai2022/Chen 계열은 복합 음극 구조·파라미터 사전값이다. 완성된 M50T 실차 열화 보정으로 부르지 않는다.
+- AAU 온도 자료는 접근 제한이다. 접근하지 못한 자료까지 적용했다고 표시하지 않는다.
+각 출처·라이선스·파일 해시와 역할은 datasets/m50t_evidence_catalog.json에 있다.
+
+32P 비교
+tools/compare_m50t_grouping.py는32개의 독립 DFN 기준과2/4/8집단을 비교한다.
+집단마다 대표 셀에 물리 셀 개수 가중치를 주어 전류 합·단자 전압·열량·적산량을 맞춘다.
+약한 셀을 따로 남기고4집단 이상에서는 초기 저온/고온 셀도 따로 남긴다.
+같은 집단 안의 개별 이력은 동일하다고 가정하므로 특정 이상 셀·핫스폿을 보장하지 않는다.
+모든 셀의 끝 전압을 맞추는5초 구간 계산이며 연속 시간의 완전 결합 팩 DAE라고 하지 않는다.
+흑연/실리콘 복합 음극, 농도·온도 상태를 실제로 적분하지만 네이티브 SEI/도금은 이 비교에서 꺼져 있다.
+고온 노후 시험은 고정 용량/저항 민감도 조건이다.100사이클 노화를 재현한 실험이 아니다.
+
+자료 조회
+from echem.m50t_evidence import M50TEvidence
+evidence = M50TEvidence()
+evidence.calendar_state(25,50,days=100)
+evidence.cycling_state('kirkaldy2024','Expt2_2_C',efc=100)
+이는 측정 범위 안의 조건별 보간이며 DFN의 미래 예측이나 BMS SOH 추정이 아니다.
+범위 밖 외삽과 온도/SOC 임의 혼합은 거절한다.
+사이클 자료의 총손실에는 달력 노출이 포함된다. 달력 손실을 추가하면 중복 계산이 될 수 있다.
+
+서버 실행 위치
+cd /home/ubuntu/battery-simulator/code/battery
+/home/ubuntu/battery-simulator/.internal/.venv313/bin/python tools/compare_m50t_grouping.py --output outputs/새_결과폴더
+/home/ubuntu/battery-simulator/.internal/.venv313/bin/python tools/fit_m50t_bol.py --output outputs/새_BOL결과폴더
+결과는 해당 폴더의 assessment.json/report.html 또는 report.json에 저장된다.
+OS 기본 Python이나 예전3.14 환경을 사용하지 않는다. 기존 이력의 해시를 우회하지 않는다.
+
+판정 원칙
+짧은 비교 통과는 군집화 오차에 대한 한정된 근거다. 실제 차량/장기 수명 정확도를 보증하지 않는다.
+M50T 초기 전압·용량과 온도·운행·노화 경로의 검증을 구분한 뒤 기본 모델 전환 범위를 정한다.

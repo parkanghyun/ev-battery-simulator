@@ -1,0 +1,27 @@
+# 가상환경·캐시
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.tmp/
+.test_tmp/
+
+# 원본 데이터·실행 결과 (용량·라이선스로 제외)
+**/datasets/
+**/outputs/
+**/output/
+**/history/
+**/runs/
+**/data/raw/
+*.parquet
+*.mat
+*.partial
+*.sqlite3*
+ev_battery_simulator/calibration/*.csv
+*.pdf
+
+# 개인·서버 설정
+.env
+*.pem
+*.key

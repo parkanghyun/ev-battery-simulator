@@ -1,0 +1,327 @@
+[
+  {
+    "path": "/",
+    "rows": [
+      {
+        "href": "/public.php/dav/files/m1656314/",
+        "name": "m1656314",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/",
+        "name": "Data",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data.sha512",
+        "name": "Data.sha512",
+        "bytes": "113180"
+      }
+    ]
+  },
+  {
+    "path": "Data/",
+    "rows": [
+      {
+        "href": "/public.php/dav/files/m1656314/Data/",
+        "name": "Data",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/01_Images/",
+        "name": "01_Images",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/",
+        "name": "02_Battery",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/03_Vehicle/",
+        "name": "03_Vehicle",
+        "bytes": ""
+      }
+    ]
+  },
+  {
+    "path": "Data/02_Battery/04_OCV/",
+    "rows": [
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/",
+        "name": "04_OCV",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1541_GITT_20deg.csv",
+        "name": "VW_78Ah_1541_GITT_20deg.csv",
+        "bytes": "32795508"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1541_GITT_20deg.mat",
+        "name": "VW_78Ah_1541_GITT_20deg.mat",
+        "bytes": "2564451"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1584_pOCV_C10_20deg.csv",
+        "name": "VW_78Ah_1584_pOCV_C10_20deg.csv",
+        "bytes": "5589086"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1584_pOCV_C10_20deg.mat",
+        "name": "VW_78Ah_1584_pOCV_C10_20deg.mat",
+        "bytes": "1599437"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1607_pOCV_C50_20deg.csv",
+        "name": "VW_78Ah_1607_pOCV_C50_20deg.csv",
+        "bytes": "10002521"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1607_pOCV_C50_20deg.mat",
+        "name": "VW_78Ah_1607_pOCV_C50_20deg.mat",
+        "bytes": "2540607"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1964_pOCV_C40_20deg.csv",
+        "name": "VW_78Ah_1964_pOCV_C40_20deg.csv",
+        "bytes": "7851518"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/04_OCV/VW_78Ah_1964_pOCV_C40_20deg.mat",
+        "name": "VW_78Ah_1964_pOCV_C40_20deg.mat",
+        "bytes": "2050796"
+      }
+    ]
+  },
+  {
+    "path": "Data/02_Battery/05_EIS/",
+    "rows": [
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/",
+        "name": "05_EIS",
+        "bytes": ""
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A2_20deg.txt",
+        "name": "VW_78Ah_EIS_A2_20deg.txt",
+        "bytes": "6742"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A5_20deg.mat",
+        "name": "VW_78Ah_EIS_A5_20deg.mat",
+        "bytes": "2135"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A4_20deg.mat",
+        "name": "VW_78Ah_EIS_A4_20deg.mat",
+        "bytes": "2141"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A2_20deg.mat",
+        "name": "VW_78Ah_EIS_A2_20deg.mat",
+        "bytes": "2136"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A4_20deg.txt",
+        "name": "VW_78Ah_EIS_A4_20deg.txt",
+        "bytes": "6772"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A5_20deg.txt",
+        "name": "VW_78Ah_EIS_A5_20deg.txt",
+        "bytes": "6758"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A6_20deg.mat",
+        "name": "VW_78Ah_EIS_A6_20deg.mat",
+        "bytes": "2134"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A6_20deg.txt",
+        "name": "VW_78Ah_EIS_A6_20deg.txt",
+        "bytes": "6751"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A7_20deg.mat",
+        "name": "VW_78Ah_EIS_A7_20deg.mat",
+        "bytes": "2134"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A7_20deg.txt",
+        "name": "VW_78Ah_EIS_A7_20deg.txt",
+        "bytes": "6771"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A8_20deg.mat",
+        "name": "VW_78Ah_EIS_A8_20deg.mat",
+        "bytes": "2132"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A8_20deg.txt",
+        "name": "VW_78Ah_EIS_A8_20deg.txt",
+        "bytes": "6777"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A9_20deg.txt",
+        "name": "VW_78Ah_EIS_A9_20deg.txt",
+        "bytes": "6777"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A9_20deg.mat",
+        "name": "VW_78Ah_EIS_A9_20deg.mat",
+        "bytes": "2142"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A10_20deg.mat",
+        "name": "VW_78Ah_EIS_A10_20deg.mat",
+        "bytes": "2138"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A10_20deg.txt",
+        "name": "VW_78Ah_EIS_A10_20deg.txt",
+        "bytes": "6759"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A11_20deg.mat",
+        "name": "VW_78Ah_EIS_A11_20deg.mat",
+        "bytes": "2137"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A11_20deg.txt",
+        "name": "VW_78Ah_EIS_A11_20deg.txt",
+        "bytes": "6762"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A13_20deg.mat",
+        "name": "VW_78Ah_EIS_A13_20deg.mat",
+        "bytes": "2137"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A13_20deg.txt",
+        "name": "VW_78Ah_EIS_A13_20deg.txt",
+        "bytes": "6764"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A14_20deg.mat",
+        "name": "VW_78Ah_EIS_A14_20deg.mat",
+        "bytes": "2140"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A14_20deg.txt",
+        "name": "VW_78Ah_EIS_A14_20deg.txt",
+        "bytes": "6775"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A15_20deg.mat",
+        "name": "VW_78Ah_EIS_A15_20deg.mat",
+        "bytes": "2128"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A15_20deg.txt",
+        "name": "VW_78Ah_EIS_A15_20deg.txt",
+        "bytes": "6755"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A16_20deg.mat",
+        "name": "VW_78Ah_EIS_A16_20deg.mat",
+        "bytes": "2138"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A16_20deg.txt",
+        "name": "VW_78Ah_EIS_A16_20deg.txt",
+        "bytes": "6746"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A17_20deg.mat",
+        "name": "VW_78Ah_EIS_A17_20deg.mat",
+        "bytes": "2140"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A17_20deg.txt",
+        "name": "VW_78Ah_EIS_A17_20deg.txt",
+        "bytes": "6765"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A18_20deg.mat",
+        "name": "VW_78Ah_EIS_A18_20deg.mat",
+        "bytes": "2138"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A18_20deg.txt",
+        "name": "VW_78Ah_EIS_A18_20deg.txt",
+        "bytes": "6783"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A19_20deg.mat",
+        "name": "VW_78Ah_EIS_A19_20deg.mat",
+        "bytes": "2130"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A19_20deg.txt",
+        "name": "VW_78Ah_EIS_A19_20deg.txt",
+        "bytes": "6777"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A20_20deg.mat",
+        "name": "VW_78Ah_EIS_A20_20deg.mat",
+        "bytes": "2132"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A20_20deg.txt",
+        "name": "VW_78Ah_EIS_A20_20deg.txt",
+        "bytes": "6759"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A21_20deg.mat",
+        "name": "VW_78Ah_EIS_A21_20deg.mat",
+        "bytes": "2138"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A21_20deg.txt",
+        "name": "VW_78Ah_EIS_A21_20deg.txt",
+        "bytes": "6769"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A22_20deg.mat",
+        "name": "VW_78Ah_EIS_A22_20deg.mat",
+        "bytes": "2135"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A22_20deg.txt",
+        "name": "VW_78Ah_EIS_A22_20deg.txt",
+        "bytes": "6765"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A23_20deg.mat",
+        "name": "VW_78Ah_EIS_A23_20deg.mat",
+        "bytes": "2135"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A23_20deg.txt",
+        "name": "VW_78Ah_EIS_A23_20deg.txt",
+        "bytes": "6771"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A24_20deg.mat",
+        "name": "VW_78Ah_EIS_A24_20deg.mat",
+        "bytes": "2134"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_A24_20deg.txt",
+        "name": "VW_78Ah_EIS_A24_20deg.txt",
+        "bytes": "6760"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_highresolution_20deg.mat",
+        "name": "VW_78Ah_EIS_highresolution_20deg.mat",
+        "bytes": "6777"
+      },
+      {
+        "href": "/public.php/dav/files/m1656314/Data/02_Battery/05_EIS/VW_78Ah_EIS_highresolution_20deg.txt",
+        "name": "VW_78Ah_EIS_highresolution_20deg.txt",
+        "bytes": "24811"
+      }
+    ]
+  }
+]

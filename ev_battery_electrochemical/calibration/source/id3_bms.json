@@ -1,0 +1,12 @@
+{
+  "usable_capacity_ah": 148.53082069872406,
+  "physical_soc_low": 0.06214878923529299,
+  "physical_soc_span": 0.9521206455046414,
+  "bus_resistance_ohm": 0.0,
+  "source": "Two low-current initial samples: highway TRAIN and separate 0-100 charge TRAIN",
+  "limitations": [
+    "Approximate initial OCV inversion, no long-rest guarantee.",
+    "BMS SOC is an observation scale, not SOH; raw logs contain SOC recalibration.",
+    "Mapping calibrated only over observed 5.2..96% BMS SOC; cell SOC clipped at boundaries."
+  ]
+}

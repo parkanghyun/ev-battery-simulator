@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "policy_id": "approximate_temperature_soc_regen_v1",
+  "reviewed_at": "2026-10-29",
+  "evidence_status": "User-authorized approximate engineering hypothesis; not an identified or validated ID3 OEM map",
+  "application_scope": "Drive-mode battery regenerative-charge current limit only; external charging and rest retain the previous below-zero charge block",
+  "input_temperature": "Lowest battery-cell temperature in degC from the existing observation layer; not ambient temperature",
+  "input_soc": "Existing BMS SOC estimate in percent; not private electrochemical SOC",
+  "output": "Dimensionless factor of configured pack_max_charge_a; positive pack-current magnitude in A after SOC/voltage guards",
+  "temperature_knots_c": [-15, -10, -5, 0, 10, 20],
+  "soc_knots_pct": [0, 20, 40, 60, 80, 90, 100],
+  "charge_current_factors": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0.10, 0.10, 0.08, 0.05, 0.015, 0, 0],
+    [0.20, 0.20, 0.18, 0.12, 0.05, 0.015, 0],
+    [0.40, 0.40, 0.35, 0.25, 0.12, 0.03, 0],
+    [0.80, 0.80, 0.75, 0.65, 0.40, 0.10, 0],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "interpolation": "Bilinear in temperature and SOC; clamp to nearest endpoint outside table",
+  "combination": "pack_max_charge_a * min(temperature_soc_factor, existing_SOC_guard_factor, existing_voltage_guard_factor)",
+  "numeric_origin": "Manually selected approximate factors for directional behavior; no values digitized from Figure5 and no reconstruction of its malformed Equation1",
+  "qualitative_reference": {
+    "title": "Range Extension via Electrothermal Recuperation",
+    "authors": "Steinstraeter et al.",
+    "year": 2020,
+    "url": "https://www.mdpi.com/2032-6653/11/2/41",
+    "doi": "10.3390/wevj11020041",
+    "location": "Section3.2, Figure5, PDF page8",
+    "vehicle": "BMW i3, not the project's VW ID3",
+    "measured_temperature_range_c": [-10, 18],
+    "measured_soc_range_pct": [16.5, 87.1],
+    "measurement_count": 282,
+    "scope": "Supports only qualitative temperature/SOC dependence of regenerative charge acceptance; does not substantiate this table's numerical values"
+  },
+  "limitations": [
+    "This is an approximate trend policy, not measured ID3 calibration, a universal EV average, or a safe cell charging specification.",
+    "The current limit is a pack value, not per-cell current; physical parallel branch currents remain solved by the battery model.",
+    "The table does not define a validated pulse duration, lithium-plating boundary, aging rate, or RUL label.",
+    "Temperatures at or above20degC clamp to a factor of1; no new hot-temperature protection map is represented.",
+    "Temperatures at or below-15degC clamp to zero; the public configuration still accepts only-5degC minimum, so colder knots are policy extension assumptions.",
+    "High-SOC and cell-voltage guards remain in effect; positive acceptance does not guarantee that actual current reaches the limit.",
+    "External charging below0degC remains blocked by the prior conservative policy."
+  ]
+}

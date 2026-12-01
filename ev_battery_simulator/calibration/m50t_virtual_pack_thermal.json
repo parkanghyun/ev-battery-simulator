@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "policy_id": "m50t_virtual_pack_thermal_v1",
+  "physical_cells": 3456,
+  "cell_surface_area_m2": 0.00531,
+  "cell_surface_area_source": "Chen2020_composite prior; not a measured M50T pack coefficient",
+  "cell_jig_w_k": 0.0531,
+  "jig_air_w_k": 0.00811601752285508,
+  "jig_mass_j_k": 6.250000000000001,
+  "cooling_conductance_w_k": 1.8749999995636932,
+  "cooling_setpoint_c": 28.46111592454182,
+  "cooling_max_w_per_cell": 1.5625,
+  "transferred_pack_hardware_totals": {
+    "jig_air_w_k": 28.048956558987157,
+    "jig_mass_j_k": 21600.000000000004,
+    "cooling_conductance_w_k": 6479.999998492124,
+    "cooling_max_w_per_cell": 5400
+  },
+  "source_file": "calibration/id3_realistic_thermal.json",
+  "source_sha256": "005f13b6b1e21000c230b168c597a061892b3f3b709671310517d62d2929a7a7",
+  "coefficient_role": "ID3 vehicle casing/cooler hardware prior transferred at fixed pack-total, not per-cell cloned3456 times",
+  "cell_heat_capacity": "native composite DFN thermal prior, not E78 thermal mass",
+  "validated_for_M50T_vehicle": false,
+  "limitations": [
+    "M50T vehicle enclosure, coolant geometry, thermal contact and hot/cold dynamics are not identified.",
+    "Preserves existing pack-total casing heat capacity/air conductance/cooling ceiling; this does not validate transfer.",
+    "Within-group thermal extremes remain unresolved; cell-to-jig coupling uses10W/m2K prior times0.00531m2."
+  ]
+}

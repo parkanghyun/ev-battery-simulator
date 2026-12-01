@@ -1,0 +1,18 @@
+{
+  "session": 2340,
+  "start": "2023-01-24 14:56:05",
+  "end": "2023-01-24 15:23:35",
+  "duration_s": 1650.0,
+  "distance_km": 20.340311342592592,
+  "initial_soc_pct": 78.4,
+  "soc_change_pct": -5.6000000000000085,
+  "mean_ambient_c": 2.376132930513595,
+  "temperature_coverage": 0.31722054380664655,
+  "split": "holdout",
+  "file": "datasets\\tum_uds\\prepared\\trips\\id1_holdout_2340.csv",
+  "source": "TUM electric-vehicle-uds-dataset ID1",
+  "grade": "unavailable; assumed flat",
+  "auxiliary_missing_fraction": 0.0,
+  "inputs_only": true,
+  "time_scaled": false
+}

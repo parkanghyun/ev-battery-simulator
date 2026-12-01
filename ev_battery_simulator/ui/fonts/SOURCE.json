@@ -1,0 +1,20 @@
+{
+  "family": "Pretendard Variable",
+  "author": "Kil Hyung-jin / Pretendard contributors",
+  "license": "SIL Open Font License 1.1",
+  "embedded_in": "ui/index.html; offline use, original font unchanged",
+  "files": [
+    {
+      "file": "PretendardVariable.woff2",
+      "source_url": "https://raw.githubusercontent.com/orioncactus/pretendard/main/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+      "bytes": 2057688,
+      "sha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4"
+    },
+    {
+      "file": "OFL.txt",
+      "source_url": "https://raw.githubusercontent.com/orioncactus/pretendard/main/LICENSE",
+      "bytes": 4816,
+      "sha256": "82e9c8a4b203261f10ddba1296422d64914ff3d4b7bd8a12896d03f0f088d70a"
+    }
+  ]
+}

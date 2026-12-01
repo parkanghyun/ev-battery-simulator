@@ -1,0 +1,67 @@
+편집·보정 안내 (현행 표기 정리 2026-11-03)
+
+화면 기본은 DFN/P2D입니다. 최신 통합 범위·E78 보정 한계는 docs/DFN_INTEGRATION.md를 우선합니다.
+아래 보존한2RC 보정 도구와 점수를 DFN 정확도로 옮겨 설명하지 않습니다.
+
+VS Code에서 ev_battery_simulator 폴더 전체를 연다.
+01_CONTROL_PANEL.cmd → http://127.0.0.1:8766/
+06_FLEET.cmd → http://127.0.0.1:8766/fleet
+서버 코드를 바꾸면 서버를 재실행하고 화면을 새로고침한다.
+과거 결과 CSV는 자동으로 바뀌지 않으며 새 실행에서 별도 결과를 만든다.
+
+현재 기본
+configs/id3_dfn.json: 108S2P·216셀·9모듈 DFN 기본
+configs/cycles_dfn.json: DFN 저장 배터리의 충방전 사이클 예제
+evsim/dfn_pack.py: 기존 팩·열·운행 흐름과 공유 DFN 엔진 연결
+../ev_battery_electrochemical/echem/: DFN 엔진·E78 유효 보정·측정 노화 경로
+history/dfn_batteries.sqlite3: DFN 전용 누적 이력
+calibration/dfn_vehicle_load.json: 주행 요구전력 TRAIN 보정·보조전력 경계, 최종평가는 별도
+calibration/dfn_regen_charge_policy.json: 외부 충전 목표와 분리한 주행 회생 정책
+새 기본 보조전력은 주행용입니다. 외부충전/일반휴지의 기존 모드 부하는 별도로 보존합니다.
+configs/id3_realistic.json / cycles_demo.json: 원본2RC 설정·재현 경로 보존
+configs/id3_calibrated.json 및 configs/id1_replay.json: 과거9대표셀 비교/재현 경로
+04_REAL_ID1.cmd: 원본 ID1 속도1,650초 재생
+화면의 기본 주행 입력은 도심/고속도로/일반 합성 모드다.
+원본 재생을 화면의 현행 모드처럼 설명하지 않는다.
+
+주요 위치
+datasets/tum_uds/raw/ID1.parquet: 원본
+datasets/tum_uds/audit/, prepared/: 항목 감사·선별/전처리 근거
+datasets/id3_reference/: pOCV·HPPC·주행/충전 원자료와 출처/해시
+datasets/id3_variation/: 실측 셀 편차 원자료와 추출 근거
+datasets/id3_aging/: 제한된E78 노화 진단 원본 및 이전한 모델 출처
+calibration/id3_cell.json, id3_bms.json, id3_long_rc.json: OCV/빠른RC·SOC축·느린RC
+calibration/id3_realistic_thermal.json, id3_realistic_vehicle.json: 현행 열/차량 계수
+calibration/id3_aging.json: 이전한 장기 노화 계수·출처·범위
+calibration/regen_charge_policy.json: 경향 확인용 회생 T×SOC 근사
+calibration/operating_policies.json: 주차·냉각 운영 가정
+calibration/*comparison.csv, report.html: 당시 실측 비교·분리·오차 근거
+profiles/id1_real.csv: 원본 속도·외기온·보조전력 입력만 포함
+history/batteries.sqlite3: 배터리별 저장 상태·누적 세션; 직접 삭제하면 이력이 사라짐
+
+보정 도구의 범위
+tools/fetch_tum_id1.py, audit_tum_id1.py, prepare_tum_id1.py:
+  원본 수집·항목 감사·운행 전처리
+tools/calibrate_id3.py, calibrate_long_dynamics.py:
+  기본 단기 셀/차량 및 느린RC의 과거 보정 경로
+tools/calibrate_realistic_thermal.py, calibrate_realistic_vehicle.py:
+  별도 냉각 전기 소비를 연결한216셀 기본용 열/차량 보정
+tools/build_id3_configs.py, validate_id3.py, make_calibration_report.py:
+  과거 보정 설정/보고서 생성 경로; 현행 모든 설정을 재생성하는 단일 명령이 아님
+tools/calibrate_bms_thermal.py:
+  1RC 단계 개발 진단; 최종2RC/216셀 재보정을 대신하지 않음
+
+재보정 전에는 어떤 계수 파일을 덮어쓰는지, 저장 배터리 재개 호환성과 TRAIN/HOLDOUT 분리를 확인한다.
+위 도구를 순서대로 실행한다고 현행 사이클/플릿/노화까지 자동 보정되는 것은 아니다.
+계수 변경 뒤에는 별도 출력 폴더에서 평가하고 이전 결과의 해시·입력·오차를 보존한다.
+
+해석
+참조 고속도로/충전의 측정 전류 입력 평가는 전압·열 응답 검증이다.
+ID1은 원본 팩 전류가 없어 생성 전류를 직접 실측 검증할 수 없다.
+24셀 상대 물성을216셀에 배치한 것이 특정 실차216셀 독립 측정을 뜻하지 않는다.
+노화와 BMS SOH는 추가됐지만 E78 완전수명·RPT·RUL 정답 정확도는 미검증이다.
+히터·OEM 계기판·실측 충전 지도·리튬도금·전해질 분석은 구현/검증 범위를 구분한다.
+
+최신 사용법: README.md, docs/CYCLE_GUIDE.md, docs/FLEET_GUIDE.md
+최신 정의/검증: docs/OUTPUT_CONTRACT.md, docs/ARCHITECTURE.md, docs/VALIDATION.md
+

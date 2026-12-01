@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "status": "M50T_regen_energy_train_fit_checked_on_ID3_holdouts",
+  "accepted": true,
+  "model_id": "id3_interval_power_m50t_regen_v2",
+  "selected_model": "speed_dependent_motor_loss",
+  "mass_kg": 1970.0,
+  "effective_mass_factor": 1.03,
+  "road_load_f0_n": 121.7,
+  "road_load_f1_n_per_kph": 1.2833333333333334,
+  "road_load_f2_n_per_kph2": 0.021219135802469136,
+  "drivetrain_efficiency": 0.9768523664550661,
+  "regen_efficiency": 0.9771054138225482,
+  "auxiliary_offset_w": 74.89604764753365,
+  "max_regen_kw": 110.0,
+  "motor_loss_w_at_100kph": 1913.0006781990455,
+  "regen_full_efficiency_speed_kph": 0.0,
+  "default_measured_component_auxiliary_w": 300.0,
+  "auxiliary_default_w": 374.89604764753363,
+  "source_sha256": "9068c43cc6767a19d8b3799728a4dc8055e4b0e3121241b0726a4cb4546ba937",
+  "source_fit_limit_s": 4000,
+  "selection_fit_end_s": 4000,
+  "selection_development_end_s": 6000,
+  "source_split_proof": "regen_refit_validation in this artifact",
+  "equation": "wheel=1.03*deltaKE(1970kg)/dt+paperRoad(vmean); wheel>=0:wheel/etaD, else:max(wheel*etaR*blend,-cap); add measuredAux+residual+motorLoss+cooling once",
+  "mass_scope": "1970kg and1.03 restore paper analysis assumptions; actual Highway dynamometer inertia/payload is not independently established",
+  "road_load_scope": "Direct paper coast-down measurement, Eq2, converted from m/s to kph coefficients exactly",
+  "cooling_electric_policy": "Same explicit measured-temperature-conditioned proxy, added once; not measured cooling power",
+  "measured_auxiliary_profile": "Original interval-mean measured HVaux only; residual added once by caller",
+  "default_auxiliary_scope": "300W TRAIN median at15C/HVAC off; not an all-weather HVAC model",
+  "limitations": [
+    "1970kg and1.03 are documented energy-analysis assumptions, not independently verified actual test inertia",
+    "Measured trace is a chassis-dynamometer replay, not an outdoor road with unobserved grade; mapping these coefficients to other user scenarios does not identify wind, road grade or payload",
+    "Effective regeneration efficiency includes control/braking and CAN timing effects, not intrinsic motor efficiency",
+    "Speed-squared loss is an effective demand term, not independently measured motor loss; chronological fit reaches its2000W bound even though final refit does not",
+    "Measured HVaux component boundary is unverified; residual must not be added twice",
+    "Explicit cooling proxy uses measured TRAIN temperature; production DFN thermal feedback differs",
+    "Fixed thermal prior previously used0..6162s and charging data; no new thermal fitting or heldout demand fitting here",
+    "110kW cap is rounded observed TRAIN recuperation, not OEM rated maximum",
+    "Battery voltage, SOC, capacity, OCV and aging coefficients are unchanged",
+    "New final independent holdout must judge this frozen candidate; TRAIN fit is not validation",
+    "M50T-only demand update. ID.3 dynamic wheel-to-battery request is checked before the M50T pack acceptance guard. Vehicle acceptance limits and cooling remain separate. No external M50T pack or Tesla absolute accuracy claim."
+  ],
+  "vehicle_overrides": {
+    "mass_kg": 1970.0,
+    "road_load_f0_n": 121.7,
+    "road_load_f1_n_per_kph": 1.2833333333333334,
+    "road_load_f2_n_per_kph2": 0.021219135802469136,
+    "drivetrain_efficiency": 0.9768523664550661,
+    "regen_efficiency": 0.9771054138225482,
+    "max_regen_kw": 110.0,
+    "auxiliary_offset_w": 74.89604764753365,
+    "auxiliary_power_w": 374.89604764753363,
+    "power_model": {
+      "model_id": "id3_interval_power_m50t_regen_v2",
+      "effective_mass_factor": 1.03,
+      "regen_full_efficiency_speed_kph": 0.0,
+      "motor_loss_w_at_100kph": 1913.0006781990455,
+      "non_drive_auxiliary_power_w": 1927.596212818989
+    }
+  },
+  "metadata_only_pre_holdout_revision": "Inherited vehicle and auxiliary boundaries from v1. The regen coefficient is the only numerical change.",
+  "candidate_sha256": "9d87317e12c773fb746d6768891a43328eff737eab0df7edf1ca81a421add37d",
+  "adopted_at_utc": "2026-11-10",
+  "adoption_reason": "One effective regen-efficiency coefficient fitted to ID.3 native regen energy. Later ID.3 windows check the frozen coefficient. No Tesla data in fit.",
+  "independent_evaluation": "regen_refit_validation in this artifact",
+  "dynamometer_scope": "Validation traces were road-speed profiles reproduced on a flat chassis dynamometer; do not explain their residual by inventing road grade/wind. Occupant150kg/rotation1.03 are paper energy-analysis assumptions, not identified test-inertia measurements.",
+  "motor_loss_scope": "Effective speed-dependent external loss term; not measured intrinsic motor heating or a separately identified component map.",
+  "inherited_vehicle_fit_limit_s": 6000,
+  "parent_calibration_sha256": "9c990f7a04d8295ff8cf6d16026ac949d8bf4dbd4f65c1c2a0cdc59ced44f541",
+  "regen_refit_validation": {
+    "before": 0.9195055611967858,
+    "candidate": 0.9771054138225482,
+    "fit_scope": "0<=t<4000; split-edge intervals excluded",
+    "objective": "Absolute native charge energy bias; all other parameters fixed; eta at most 0.98",
+    "training": [
+      {
+        "rmse_kw": 4.147131198631181,
+        "regen_error_pct": -6.547375331535166,
+        "net_error_pct": -1.0157431707781688
+      },
+      {
+        "rmse_kw": 4.139562054175771,
+        "regen_error_pct": 6.936962781978195e-07,
+        "net_error_pct": -2.300954224787793
+      }
+    ],
+    "development": [
+      {
+        "rmse_kw": 3.9308370321307393,
+        "regen_error_pct": -9.15643508313856,
+        "net_error_pct": 1.3442275460680584
+      },
+      {
+        "rmse_kw": 3.865176876252539,
+        "regen_error_pct": -2.924369573333896,
+        "net_error_pct": 0.0985830726571887
+      }
+    ],
+    "fixed_holdouts": {
+      "Highway_15deg": [
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 0.5601681577500008,
+              "requested": 0.5577766696213365,
+              "delta_pct": -0.4269232543081471
+            },
+            "charge_kwh": {
+              "measured": 0.2224788104999999,
+              "requested": 0.2093727519382277,
+              "delta_pct": -5.890924413123916
+            },
+            "net_kwh": {
+              "measured": 0.33768934725000105,
+              "requested": 0.3484039176831089,
+              "delta_pct": 3.17290744299836
+            }
+          },
+          "windows": [
+            {
+              "n": 120,
+              "rmse": 4753.907556822734,
+              "mae": 3305.1455597745826,
+              "bias": 321.43711299323525,
+              "peak_absolute_error": 14295.414526718087
+            }
+          ]
+        },
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 0.5601681577500008,
+              "requested": 0.557498149576975,
+              "delta_pct": -0.4766440462718124
+            },
+            "charge_kwh": {
+              "measured": 0.2224788104999999,
+              "requested": 0.2242009358263629,
+              "delta_pct": 0.7740626275790933
+            },
+            "net_kwh": {
+              "measured": 0.33768934725000105,
+              "requested": 0.3332972137506121,
+              "delta_pct": -1.3006431903039328
+            }
+          },
+          "windows": [
+            {
+              "n": 120,
+              "rmse": 4743.793713247781,
+              "mae": 3357.999386468517,
+              "bias": -131.76400498166765,
+              "peak_absolute_error": 14164.147608133688
+            }
+          ]
+        }
+      ],
+      "Highway_30deg": [
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 3.7365941513333296,
+              "requested": 3.6859718265296664,
+              "delta_pct": -1.354771825717269
+            },
+            "charge_kwh": {
+              "measured": 0.7707258970416665,
+              "requested": 0.7242207907144498,
+              "delta_pct": -6.033935865619757
+            },
+            "net_kwh": {
+              "measured": 2.9658682542916637,
+              "requested": 2.9617510358152166,
+              "delta_pct": -0.1388200055915968
+            }
+          },
+          "windows": [
+            {
+              "n": 180,
+              "rmse": 3808.993312271671,
+              "mae": 2593.487071368673,
+              "bias": -363.28728109130367,
+              "peak_absolute_error": 15314.905021919229
+            },
+            {
+              "n": 180,
+              "rmse": 2229.4414219921346,
+              "mae": 1155.955994244453,
+              "bias": -358.47375140032125,
+              "peak_absolute_error": 16950.119991797794
+            },
+            {
+              "n": 180,
+              "rmse": 967.2901046557098,
+              "mae": 692.7979392388478,
+              "bias": -157.87192353110143,
+              "peak_absolute_error": 3869.862898630059
+            },
+            {
+              "n": 180,
+              "rmse": 2934.3657222603943,
+              "mae": 1722.9012989268108,
+              "bias": 171.5858193207157,
+              "peak_absolute_error": 14950.313365170485
+            },
+            {
+              "n": 180,
+              "rmse": 5074.453549827561,
+              "mae": 3836.3043488104,
+              "bias": 625.7027671730714,
+              "peak_absolute_error": 14019.636189847413
+            }
+          ]
+        },
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 3.7365941513333296,
+              "requested": 3.6849065675139423,
+              "delta_pct": -1.3832806487946685
+            },
+            "charge_kwh": {
+              "measured": 0.7707258970416665,
+              "requested": 0.7759032842991762,
+              "delta_pct": 0.6717546766473602
+            },
+            "net_kwh": {
+              "measured": 2.9658682542916637,
+              "requested": 2.909003283214766,
+              "delta_pct": -1.9173127799797907
+            }
+          },
+          "windows": [
+            {
+              "n": 180,
+              "rmse": 3817.568918569537,
+              "mae": 2620.106495927992,
+              "bias": -488.2467597974443,
+              "peak_absolute_error": 15314.905021919229
+            },
+            {
+              "n": 180,
+              "rmse": 2250.907486167558,
+              "mae": 1183.9274023224018,
+              "bias": -492.0016925189775,
+              "peak_absolute_error": 16950.119991797794
+            },
+            {
+              "n": 180,
+              "rmse": 992.3260756939691,
+              "mae": 714.8003831749336,
+              "bias": -266.72556841189987,
+              "peak_absolute_error": 3869.862898630059
+            },
+            {
+              "n": 180,
+              "rmse": 2902.8549735247234,
+              "mae": 1812.7937748840634,
+              "bias": -238.97288895283353,
+              "peak_absolute_error": 12127.01690585509
+            },
+            {
+              "n": 180,
+              "rmse": 5062.200645049911,
+              "mae": 3922.6591025286702,
+              "bias": 348.6474881432036,
+              "peak_absolute_error": 14019.636189847413
+            }
+          ]
+        }
+      ]
+    },
+    "further_holdouts": {
+      "Highway_15deg": [
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 19.896718362472207,
+              "requested": 19.82472832407968,
+              "delta_pct": -0.361818653111713
+            },
+            "charge_kwh": {
+              "measured": 3.327140555152772,
+              "requested": 3.050554879812508,
+              "delta_pct": -8.313014456570322
+            },
+            "net_kwh": {
+              "measured": 16.569577807319437,
+              "requested": 16.774173444267173,
+              "delta_pct": 1.2347667473902604
+            }
+          },
+          "windows": [
+            {
+              "n": 3350,
+              "rmse": 4064.260992200798,
+              "mae": 2638.201664752233,
+              "bias": 219.86396806323805,
+              "peak_absolute_error": 26330.40674187355
+            }
+          ]
+        },
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 19.896718362472207,
+              "requested": 19.822426979321147,
+              "delta_pct": -0.37338510701937194
+            },
+            "charge_kwh": {
+              "measured": 3.327140555152772,
+              "requested": 3.261213925881555,
+              "delta_pct": -1.9814801382260785
+            },
+            "net_kwh": {
+              "measured": 16.569577807319437,
+              "requested": 16.56121305343959,
+              "delta_pct": -0.05048260116893792
+            }
+          },
+          "windows": [
+            {
+              "n": 3350,
+              "rmse": 4009.445605715471,
+              "mae": 2646.679366019399,
+              "bias": -8.988989244012242,
+              "peak_absolute_error": 22824.48211581607
+            }
+          ]
+        }
+      ],
+      "Highway_30deg": [
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 19.859080603472187,
+              "requested": 19.95133186957405,
+              "delta_pct": 0.4645293905788153
+            },
+            "charge_kwh": {
+              "measured": 3.334390760861101,
+              "requested": 2.991704448999217,
+              "delta_pct": -10.277329096646914
+            },
+            "net_kwh": {
+              "measured": 16.524689842611078,
+              "requested": 16.959627420574833,
+              "delta_pct": 2.6320468469078993
+            }
+          },
+          "windows": [
+            {
+              "n": 3200,
+              "rmse": 4141.4674564940715,
+              "mae": 2738.2499782856376,
+              "bias": 489.30477520922375,
+              "peak_absolute_error": 25301.427388933997
+            }
+          ]
+        },
+        {
+          "energy": {
+            "discharge_kwh": {
+              "measured": 19.859080603472187,
+              "requested": 19.94833923319862,
+              "delta_pct": 0.44946003044485167
+            },
+            "charge_kwh": {
+              "measured": 3.334390760861101,
+              "requested": 3.204918048800479,
+              "delta_pct": -3.882949580486066
+            },
+            "net_kwh": {
+              "measured": 16.524689842611078,
+              "requested": 16.743421184398144,
+              "delta_pct": 1.3236638258894202
+            }
+          },
+          "windows": [
+            {
+              "n": 3200,
+              "rmse": 4072.0516852298574,
+              "mae": 2742.177870349145,
+              "bias": 246.07275951044522,
+              "peak_absolute_error": 21066.90610441142
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

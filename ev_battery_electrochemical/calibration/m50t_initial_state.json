@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "cell_name": "M50T_target_effective_BOL_candidate",
+  "base_parameter_sha256": "fa1c9a241a42d836915c0de1fa1be3e63546b3126d1c5d82ef1efe924d7fad91",
+  "parameter_updates": {
+    "Number of electrodes connected in parallel to make a cell": 0.9021933724463248,
+    "Initial concentration in positive electrode [mol.m-3]": 14204.887591143184
+  },
+  "rated_nominal_capacity_ah": 5.0,
+  "source_files_sha256": {
+    "C": "d2215c01f4c09ede30551c0f7985b278da29b77ed87a4d6bff8597d7bbf18228",
+    "D": "966166df526ea5cb1a69940f4fcd2045e5b9c00cd916868146b496558908ab69",
+    "newholdout": "b774df3bb59d01d0c25e24d138a6829e575df68a0fdb22996562e9fd8b9b59e3"
+  },
+  "fit_frozen_sha256": "5d2ca70552eea716a0e8c4f76de9a54834a97d741b5eb31a33da6937b397da28",
+  "validation_report_sha256": "9fdaec2636c56f557a88270def4cecd52e374c62d2715ae49cf732388eb1d7a1",
+  "selected_trace_sha256": "54002ea8273e98a94c6407902c1cb4f9dc955f74ea18fdc8abed5fb6e95ead35",
+  "selected_parameter_sha256": "6522aadd078ad85da6eb29a23f3bc18e60ba22358d9c9ed66626da9a51a50be2",
+  "fit_code_sha256": "dfcd4185796def6a2ab2dbc5598bff41fb3fc8f1b4fbd62d13ffab29bec4a393",
+  "candidate_code_sha256": "c8e42c965fe4d17b5c801b6f4d757a1e31a7d1e1dd272319f96282bb1b51f806",
+  "original_BOL_screen_passed": false,
+  "use_scope": "research_candidate_with_documented_error",
+  "calibration_scope": "C-only mild C/10 RPT0 effective initial state; other fresh cells from same study checked afterward",
+  "limitations": [
+    "Original40mV provisional criterion is retained even when failed",
+    "An optimizer-budget best candidate is not an identified material parameter set",
+    "Voltage metrics use covered native measured points; coverage reported separately",
+    "Measured temperature history and formation history not replayed",
+    "No dynamic driving, broad-temperature, pack, degradation or RUL validation"
+  ],
+  "optimizer_success": false,
+  "budget_reached": true,
+  "real_vehicle_validated": false,
+  "ageing_validated": false,
+  "RUL_validated": false
+}
