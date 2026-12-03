@@ -212,7 +212,7 @@
     }
     addEvent("최대 방전", (r) => r.i > 0, (r, prev) => r.i > prev.i);
     addEvent("최대 회생제동", (r) => r.phase === "회생제동" && r.i < 0, (r, prev) => r.i < prev.i);
-    addEvent("급속 충전 시작", (r) => r.phase === "급속 충전" && r.i < 0, () => false);
+    addEvent("첫 급속 충전 기록", (r) => r.phase === "급속 충전" && r.i < 0, () => false);
     events.hidden = events.children.length === 1;
     drawPlot();
     selectRow(0);
