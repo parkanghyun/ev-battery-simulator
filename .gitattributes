@@ -1,0 +1,2 @@
+# 웹 데모용 HTML은 언어 통계에서 제외 (프로젝트 본체는 Python)
+*.html linguist-detectable=false
